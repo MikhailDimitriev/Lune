@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: "Playfair Display", "Inter", ui-serif, Georgia, serif;
+  --color-gold: #c6a15b;
+  --color-gold-light: #eadcc0;
+  --color-dark: #1d1916;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html,
+body {
+  @apply bg-white dark:bg-gray-950;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @media (prefers-color-scheme: dark) {
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h2 {
+  @apply text-4xl lg:text-5xl 2xl:text-6xl font-display font-medium tracking-wide text-balance;
+}
+
+.inline-padding {
+  @apply px-12 sm:px-16 lg:px-24
+}
+
+.custom-bg-gold {
+  background: #d7cbc1;
+}
+
+.custom-text-gold {
+  color: #d7cbc1;
+}
+
+.link-base {
+  @apply py-2 text-[16px] font-semibold uppercase hover:opacity-60 transition-colors tracking-wide;
+}
+
+.star-after {
+  &::after {
+    content: "✦";
+    margin-left: 12px;
+  }
 }

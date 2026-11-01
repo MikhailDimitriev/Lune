@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+  cart     Cart   @relation("UserCart")
+}
+
+model Cart {
+  id         Int     @id @default(autoincrement())
+  totalPrice Decimal
+
+  userId String     @unique
+  user   User       @relation("UserCart", fields: [userId], references: [id], onDelete: Cascade)
+  items  CartItem[]
+}
+
+model CartItem {
+  id Int @id @default(autoincrement())
+
+  jewelryId Int
+  jewelry   Jewelry @relation(fields: [jewelryId], references: [id], onDelete: Cascade)
+
+  cartId Int
+  cart   Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+}
+
+model Jewelry {
+  id    Int        @id @default(autoincrement())
+  name  String
+  price Decimal
+  image String
+  type  String
+  items CartItem[]
+}
