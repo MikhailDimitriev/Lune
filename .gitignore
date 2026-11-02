@@ -52,6 +52,9 @@ next-env.d.ts
 .idea/
 .vscode/
 
+# prisma generated client
+lib/generated/prisma/
+
 # general logs
 *.log
 
