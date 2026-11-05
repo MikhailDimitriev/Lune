@@ -1,0 +1,45 @@
+"use server";
+
+import { prisma } from "@/lib/prisma";
+import bcrypt from "bcryptjs";
+
+const MIN_PASSWORD_LENGTH = 8;
+
+export type RegisterResult =
+  | { success: true }
+  | { success: false; error: string };
+
+export async function registerAction(
+  _prevState: RegisterResult,
+  formData: FormData,
+): Promise<RegisterResult> {
+  const email = formData.get('email') as string | undefined;
+  const password = formData.get('password') as string | undefined;
+
+  if (!email) {
+    return { success: false, error: "Write your email" };
+  }
+
+  const existingUser = await prisma.user.findUnique({
+    where: { email },
+  });
+
+  if (existingUser) {
+    return { success: false, error: "User with this email already exists" };
+  }
+
+  if (!password || password.length < MIN_PASSWORD_LENGTH) {
+    return { success: false, error: "Password must be at least 8 characters" };
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  await prisma.user.create({
+    data: {
+      email,
+      password: hashedPassword,
+    },
+  });
+
+  return { success: true };
+}
