@@ -34,11 +34,20 @@ export async function registerAction(
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  await prisma.user.create({
-    data: {
-      email,
-      password: hashedPassword,
-    },
+  await prisma.$transaction(async (tx) => {
+    const user = await tx.user.create({
+      data: {
+        email,
+        password: hashedPassword,
+      },
+    });
+
+    await tx.cart.create({
+      data: {
+        totalPrice: 0,
+        userId: user.id,
+      },
+    });
   });
 
   return { success: true };
