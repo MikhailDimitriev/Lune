@@ -8,12 +8,7 @@ const HEADER_HEIGHT = 20;
 export const useHeaderState = () => {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [isScrolled, setIsScrolled] = useState(() => {
-    if (typeof window !== "undefined") {
-      return window.scrollY > HEADER_HEIGHT;
-    }
-    return false;
-  });
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const onScroll = () => setIsScrolled(window.scrollY > HEADER_HEIGHT);
 
