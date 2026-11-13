@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Input } from "~/shared/ui/input";
 import { Button } from "~/shared/ui/button";
 import { registerAction, type RegisterResult } from "../actions/register";
+import Link from "next/link";
 
 export interface RegisterFormProps {
   loading?: boolean;
@@ -25,10 +26,20 @@ export function RegisterForm({ loading }: RegisterFormProps = {}) {
   }, [state.success, router]);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
+      <div className="text-center">
+        <h1 className="font-display text-3xl font-semibold text-gray-900 tracking-wide">
+          Create account
+        </h1>
+        <p className="mt-2 text-sm font-sans text-gray-600">
+          Join Lune. Create an account to place orders.
+        </p>
+      </div>
+
       {!state.success && state.error && (
-        <p className="text-sm text-red-500">{state.error}</p>
+        <p className="text-sm text-red-500 text-center">{state.error}</p>
       )}
+
       <Input
         label="Email"
         type="email"
@@ -58,6 +69,15 @@ export function RegisterForm({ loading }: RegisterFormProps = {}) {
       >
         {isPending ? "Creating..." : "Register"}
       </Button>
+      <p className="mt-4 text-sm font-sans text-gray-600 text-center">
+        Already have an account?{" "}
+        <Link
+          href="/login"
+          className="text-gold hover:text-gold-light font-semibold transition-colors"
+        >
+          Sign in
+        </Link>
+      </p>
     </form>
   );
 }

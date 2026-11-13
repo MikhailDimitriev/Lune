@@ -1,11 +1,11 @@
 "use client";
 
 import { Input } from "~/shared/ui/input";
-import { JewelryImageUpload } from "./JewelryImageUpload";
-import { JewelryTypeSelect } from "./JewelryTypeSelect";
+import { JewelryImageUpload } from "~/features/jewelry";
+import { JewelryTypeSelect } from "~/features/jewelry";
 import { AddJewelryButton } from "./AddJewelryButton";
 import { FormError } from "./FormError";
-import { useJewelryForm } from "../hooks/useJewelryForm";
+import { useJewelryForm } from "~/features/jewelry";
 
 export function AddJewelryForm() {
   const {
@@ -24,7 +24,7 @@ export function AddJewelryForm() {
   } = useJewelryForm();
 
   return (
-    <form action={formAction} className="w-1/3 mx-auto my-12 space-y-4 text-white">
+    <form action={formAction} className="w-1/3 mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
       <FormError error={error} />
       <Input
         label="Name"

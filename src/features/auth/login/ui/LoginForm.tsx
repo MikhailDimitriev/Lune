@@ -6,6 +6,7 @@ import { signIn } from "next-auth/react";
 import { Input } from "~/shared/ui/input";
 import { Button } from "~/shared/ui/button";
 import { loginAction, type LoginResult } from "../actions/login";
+import Link from "next/link";
 
 export interface LoginFormProps {}
 
@@ -24,10 +25,20 @@ export function LoginForm() {
   }, [state.success, email, password]);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
+      <div className="text-center">
+        <h1 className="font-display text-3xl font-semibold text-gray-900 tracking-wide">
+          Sign in
+        </h1>
+        <p className="mt-2 text-sm font-sans text-gray-600">
+          Welcome back. Sign in to your Lune account.
+        </p>
+      </div>
+
       {!state.success && state.error && (
-        <p className="text-sm text-red-500">{state.error}</p>
+        <p className="text-sm text-red-500 text-center">{state.error}</p>
       )}
+
       <Input
         label="Email"
         type="email"
@@ -55,12 +66,20 @@ export function LoginForm() {
       <Button
         type="submit"
         variant="primary"
-        fullWidth
         disabled={isPending}
-        className="py-3"
+        className="py-3 w-full"
       >
         {isPending ? "Signing in..." : "Sign in"}
       </Button>
+      <p className="mt-4 text-sm font-sans text-gray-600 text-center">
+        Don't have an account?{" "}
+        <Link
+          href="/register"
+          className="text-gold hover:text-gold-light font-semibold transition-colors"
+        >
+          Register
+        </Link>
+      </p>
     </form>
   );
 }
