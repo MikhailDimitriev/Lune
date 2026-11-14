@@ -5,7 +5,7 @@ import { signIn } from "next-auth/react";
 
 import { Input } from "~/shared/ui/input";
 import { Button } from "~/shared/ui/button";
-import { loginAction, type LoginResult } from "../actions/login";
+import { loginAction, type LoginResult } from "../api/login";
 import Link from "next/link";
 
 export interface LoginFormProps {}

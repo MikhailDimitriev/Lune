@@ -1,4 +1,4 @@
-import CartPage from "~/_pages/cart/CartPage";
+import { CartPage } from "~/_pages/cart";
 import { getCurrentSession } from "~/shared/lib/session";
 import { redirect } from "next/navigation";
 

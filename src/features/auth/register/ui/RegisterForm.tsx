@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { Input } from "~/shared/ui/input";
 import { Button } from "~/shared/ui/button";
-import { registerAction, type RegisterResult } from "../actions/register";
+import { registerAction, type RegisterResult } from "../api/register";
 import Link from "next/link";
 
 export interface RegisterFormProps {

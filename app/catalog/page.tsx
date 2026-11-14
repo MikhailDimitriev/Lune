@@ -1,4 +1,4 @@
-import CatalogPage from "~/_pages/catalog/CatalogPage";
+import { CatalogPage } from "~/_pages/catalog";
 
 export const metadata = {
   title: "Collection — Lune",

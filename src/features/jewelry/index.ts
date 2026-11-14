@@ -5,4 +5,4 @@ export { AddJewelryButton } from "./ui/AddJewelryButton";
 export { FormError } from "./ui/FormError";
 export { useJewelryForm } from "./hooks/useJewelryForm";
 export { addJewelryAction, type AddJewelryResult } from "./actions/addJewelry";
-export { VALID_JEWELRY_TYPES } from "./constants";
+export { VALID_JEWELRY_TYPES } from "./lib/constants";

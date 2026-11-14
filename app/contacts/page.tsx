@@ -1,4 +1,4 @@
-import ContactsPage from "~/_pages/contacts/ContactsPage";
+import { ContactsPage } from "~/_pages/contacts";
 
 export const metadata = {
   title: "Contacts — Lune",

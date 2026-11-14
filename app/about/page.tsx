@@ -1,4 +1,4 @@
-import AboutPage from "~/_pages/about/AboutPage";
+import { AboutPage } from "~/_pages/about";
 
 export const metadata = {
   title: "About — Lune",
