@@ -27,9 +27,10 @@ export function LoginForm() {
   return (
     <form action={formAction} className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
       <div className="text-center">
-        <h1 className="font-display text-3xl font-semibold text-gray-900 tracking-wide">
+        <h1 className="font-display text-5xl! font-semibold text-gray-900 tracking-wide">
           Sign in
         </h1>
+
         <p className="mt-2 text-sm font-sans text-gray-600">
           Welcome back. Sign in to your Lune account.
         </p>
@@ -63,6 +64,7 @@ export function LoginForm() {
         required
         disabled={isPending}
       />
+
       <Button
         type="submit"
         variant="primary"
@@ -71,6 +73,7 @@ export function LoginForm() {
       >
         {isPending ? "Signing in..." : "Sign in"}
       </Button>
+
       <p className="mt-4 text-sm font-sans text-gray-600 text-center">
         Don't have an account?{" "}
         <Link

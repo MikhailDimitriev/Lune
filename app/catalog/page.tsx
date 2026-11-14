@@ -5,6 +5,10 @@ export const metadata = {
   description: "Explore our jewelry collections.",
 };
 
-export default function CatalogPageRoute() {
-  return <CatalogPage />;
+export default function CatalogPageRoute({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  return <CatalogPage searchParams={searchParams} />;
 }

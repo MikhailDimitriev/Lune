@@ -14,7 +14,7 @@ export const Hero = () => {
           Jewelry that whispers your story
         </p>
 
-        <h1 className="font-display text-5xl font-medium tracking-wide text-balance sm:text-6xl lg:text-8xl">
+        <h1 className="">
           BEAUTY IN EVERY
           <span className="italic"> detail</span>
         </h1>

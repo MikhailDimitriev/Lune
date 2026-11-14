@@ -10,7 +10,7 @@ export const AboutSection = () => {
         className="pointer-events-none absolute object-cover inset-y-0 right-0 hidden h-full w-1/2 md:block"
       />
 
-      <div className="text-black flex w-1/3 flex-col gap-12 leading-relaxed text-balance relative z-10">
+      <div className="text-black flex md:w-1/3 flex-col gap-12 leading-relaxed text-balance relative z-10">
         <p className="text-sm tracking-widest uppercase">
           About Lune
         </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { VALID_JEWELRY_TYPES, JEWELRY_TYPE_LABELS } from "../lib/constants";
+import { VALID_JEWELRY_TYPES, JEWELRY_TYPE_LABELS } from "../../lib/constants";
 
 interface JewelryTypeSelectProps {
   value: string;

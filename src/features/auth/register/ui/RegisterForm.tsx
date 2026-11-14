@@ -28,9 +28,10 @@ export function RegisterForm({ loading }: RegisterFormProps = {}) {
   return (
     <form action={formAction} className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
       <div className="text-center">
-        <h1 className="font-display text-3xl font-semibold text-gray-900 tracking-wide">
+        <h1 className="font-display text-5xl! font-semibold text-gray-900 tracking-wide">
           Create account
         </h1>
+
         <p className="mt-2 text-sm font-sans text-gray-600">
           Join Lune. Create an account to place orders.
         </p>

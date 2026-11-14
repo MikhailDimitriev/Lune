@@ -1,6 +1,7 @@
 import { AddJewelryPage } from "~/_pages/admin/add-jewelry";
+import {Metadata} from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Add Jewelry — Lune",
   description: "Add a new jewelry item.",
 };

@@ -49,7 +49,7 @@ export function JewelryImageUpload({
           }}
         />
         {selectedFileName ? (
-          <div className="w-full flex items-center justify-center gap-2">
+          <div className="w-full flex flex-col items-center justify-center gap-2">
             <p className="text-sm text-gray-900 font-medium">{selectedFileName}</p>
             <button
               type="button"
