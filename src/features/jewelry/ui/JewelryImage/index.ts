@@ -1,0 +1,1 @@
+export { JewelryImage } from "./JewelryImage";

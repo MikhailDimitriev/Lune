@@ -39,10 +39,10 @@ export default function JewelryCard({
         </Link>
       </div>
 
-      <h2 className="text-lg font-semibold text-gray-900 mb-2">
+      <h2 className="font-semibold text-gray-900 mb-2 text-4xl!">
         <Link
           href={`/catalog/${id}`}
-          className="text-dark hover:underline underline-offset-12"
+          className="text-dark hover:underline underline-offset-8"
         >
           {name}
         </Link>

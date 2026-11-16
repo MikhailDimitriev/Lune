@@ -1,0 +1,1 @@
+export { JewelryInfo } from "./JewelryInfo";

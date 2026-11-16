@@ -1,5 +1,6 @@
 import { getJewelryById } from "~/features/jewelry/api/queries";
-import {BackButton} from "~/shared/ui/back-button";
+import { getCurrentSession } from "~/shared/lib/session";
+import { JewelryPage } from "~/_pages/catalog";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -11,29 +12,16 @@ export default async function ProductPage({
   const { id } = await params;
   const jewelryId = parseInt(id, 10);
 
-  const jewelry = await getJewelryById(jewelryId);
+  const [jewelry, session] = await Promise.all([
+    getJewelryById(jewelryId),
+    getCurrentSession(),
+  ]);
 
   return (
-    <main className="bg-white px-4 py-8">
-      <div className="max-w-4xl mx-auto">
-        <BackButton href={"catalog"} />
-
-        {jewelry ? (
-          <article className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
-            <h1 className="text-2xl font-bold text-dark mb-2">
-              Jewelry #{jewelryId}
-            </h1>
-            <p className="text-gray-500">
-              Product page for <span className="font-medium">{jewelry.name}</span>
-            </p>
-          </article>
-        ) : (
-          <div className="text-center py-20">
-            <h1 className="text-2xl font-bold text-dark">Jewelry #{jewelryId}</h1>
-            <p className="mt-2 text-gray-500">Product not found.</p>
-          </div>
-        )}
-      </div>
-    </main>
+    <JewelryPage
+      jewelry={jewelry}
+      isLoggedIn={Boolean(session?.user)}
+      isAdmin={session?.user?.role === "ADMIN"}
+    />
   );
 }
