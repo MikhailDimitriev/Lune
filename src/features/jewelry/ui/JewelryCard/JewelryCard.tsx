@@ -26,31 +26,31 @@ export default function JewelryCard({
   const formattedPrice = Number(price).toFixed(2);
 
   return (
-    <article className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition">
-      <div className="relative aspect-square mb-3 rounded-lg overflow-hidden bg-gray-50">
+    <article className="flex flex-col gap-2 bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition">
+      <div className="aspect-square rounded-lg overflow-hidden bg-gray-50">
         <Link href={`/catalog/${id}`} className="relative block w-full h-full">
           <Image
             src={image}
             alt={name}
             fill
             sizes="(max-width: 768px) 100vw, 25vw"
-            className="object-cover w-full h-full"
+            className="object-cover"
           />
         </Link>
       </div>
 
-      <h2 className="text-lg font-semibold text-gray-900 mb-1">
+      <h2 className="text-lg font-semibold text-gray-900 mb-2">
         <Link
           href={`/catalog/${id}`}
-          className="text-dark hover:underline text-underline-offset-2"
+          className="text-dark hover:underline underline-offset-12"
         >
           {name}
         </Link>
       </h2>
 
-      <p className="text-sm text-gray-500 mb-1">{type}</p>
+      <p className="text-sm text-gray-500">{type}</p>
 
-      <p className="text-base font-medium text-gray-900 mb-4">
+      <p className="text-base font-medium text-gray-900">
         ${formattedPrice}
       </p>
 
