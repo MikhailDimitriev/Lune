@@ -16,7 +16,7 @@ export default async function AddJewelryPage() {
 
   return (
     <main className="bg-dark py-6">
-      <div className="w-full max-w-md mx-auto px-4">
+      <div className="w-full max-w-2xl mx-auto px-4">
         <AddJewelryForm />
       </div>
     </main>

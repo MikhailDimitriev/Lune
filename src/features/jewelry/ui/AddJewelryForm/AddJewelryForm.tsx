@@ -6,6 +6,7 @@ import { JewelryTypeSelect } from "~/features/jewelry";
 import { AddJewelryButton } from "../AddJewelryButton";
 import { FormError } from "../FormError";
 import { useJewelryForm } from "~/features/jewelry";
+import {BackButton} from "~/shared/ui/back-button";
 
 export function AddJewelryForm() {
   const {
@@ -25,7 +26,10 @@ export function AddJewelryForm() {
 
   return (
     <form action={formAction} className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
+      <BackButton href={"catalog"} />
+
       <FormError error={error} />
+
       <Input
         label="Name"
         name="name"

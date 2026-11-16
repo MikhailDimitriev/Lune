@@ -1,4 +1,5 @@
 import { getJewelryById } from "~/features/jewelry/api/queries";
+import {BackButton} from "~/shared/ui/back-button";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -15,14 +16,7 @@ export default async function ProductPage({
   return (
     <main className="bg-white px-4 py-8">
       <div className="max-w-4xl mx-auto">
-        <nav className="mb-6">
-          <a
-            href="/catalog"
-            className="text-dark hover:underline text-sm"
-          >
-            Back to catalog
-          </a>
-        </nav>
+        <BackButton href={"catalog"} />
 
         {jewelry ? (
           <article className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">

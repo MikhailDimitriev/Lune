@@ -1,3 +1,5 @@
+import {BackButton} from "~/shared/ui/back-button";
+
 interface EditJewelryPageProps {
   params: Promise<{ id: string }>;
 }
@@ -9,6 +11,8 @@ export default async function EditJewelryPage({
 
   return (
     <main className="bg-white px-4 py-8">
+      <BackButton href={"catalog"} />
+
       <div className="max-w-2xl mx-auto">
         <h1 className="text-2xl font-bold text-dark mb-6">
           Edit Jewelry #{id}
