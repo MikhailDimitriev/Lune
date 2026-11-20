@@ -6,13 +6,20 @@ import { useHeaderState } from "~/widgets/header/model/hooks/useHeaderState";
 import NavigationsLinksList from "~/widgets/header/ui/NavigationsLinksList/NavigationsLinksList";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
+import { useEffect, useState } from "react";
 
 export interface HeaderClientProps {
   isAuth: boolean;
+  count: number;
 }
 
-export function HeaderClient({ isAuth }: HeaderClientProps) {
+export function HeaderClient({ isAuth, count }: HeaderClientProps) {
   const solid = useHeaderState();
+  const [cartCount, setCartCount] = useState(count);
+
+  useEffect(() => {
+    setCartCount(count);
+  }, [count]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -27,12 +34,13 @@ export function HeaderClient({ isAuth }: HeaderClientProps) {
       }`}
     >
       <Logo style="light" />
+
       <NavigationsLinksList />
 
       <div className="flex items-center gap-12">
         {isAuth ? (
           <>
-            <CartIcon />
+            <CartIcon count={cartCount} />
             <button
               onClick={handleSignOut}
               className="text-[12px] font-medium tracking-[0.2em] uppercase lg:gap-20 lg:text-[13px] hover:text-gold transition-colors"

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Settings } from "lucide-react";
+import { AddToCartButton } from "../AddToCartButton";
+import { RemoveFromCartButton } from "~/features/jewelry/ui";
 
 interface JewelryCardProps {
   id: number;
@@ -12,6 +14,7 @@ interface JewelryCardProps {
   image: string;
   isLoggedIn: boolean;
   isAdmin: boolean;
+  isAdded: boolean;
 }
 
 export default function JewelryCard({
@@ -22,6 +25,7 @@ export default function JewelryCard({
   image,
   isLoggedIn,
   isAdmin,
+  isAdded,
 }: JewelryCardProps) {
   const formattedPrice = Number(price).toFixed(2);
 
@@ -55,13 +59,10 @@ export default function JewelryCard({
       </p>
 
       <div className="flex items-center gap-2">
-        {isLoggedIn && (
-          <button
-            type="button"
-            className="flex-1 px-3 py-2 rounded border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition disabled:opacity-50 disabled:pointer-events-none"
-          >
-            Add to cart
-          </button>
+        {isAdded ? (
+          <RemoveFromCartButton jewelryId={id} isLoggedIn={isLoggedIn} />
+        ) : (
+          <AddToCartButton jewelryId={id} isLoggedIn={isLoggedIn} />
         )}
 
         {isAdmin && (

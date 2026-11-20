@@ -1,23 +1,33 @@
-import { Jewelry as PrismaJewelry } from "@/lib/generated/prisma/client";
-
+import { getJewelryById } from "~/features/jewelry/api/queries";
+import { isJewelryInUserCart } from "~/features/cart/api/queries";
 import { JewelryDetail } from "~/features/jewelry/ui/JewelryDetail";
+import { getCurrentSession } from "~/shared/lib/session";
+import { isAdmin } from "~/shared/lib/auth";
 
 interface JewelryPageProps {
-  jewelry: PrismaJewelry | null;
-  isLoggedIn: boolean;
-  isAdmin: boolean;
+  jewelryId: number;
 }
 
-export default function JewelryPage({
-  jewelry,
-  isLoggedIn,
-  isAdmin,
-}: JewelryPageProps) {
+export default async function JewelryPage({ jewelryId }: JewelryPageProps) {
+  const [jewelry, session] = await Promise.all([
+    getJewelryById(jewelryId),
+    getCurrentSession(),
+  ]);
+
+  const isLoggedIn = Boolean(session?.user);
+  const admin = isAdmin(session?.user);
+
+  let isAdded = false;
+  if (session?.user) {
+    isAdded = await isJewelryInUserCart(jewelryId, session.user.id);
+  }
+
   return (
     <JewelryDetail
       jewelry={jewelry}
       isLoggedIn={isLoggedIn}
-      isAdmin={isAdmin}
+      isAdmin={admin}
+      isAdded={isAdded}
     />
   );
 }

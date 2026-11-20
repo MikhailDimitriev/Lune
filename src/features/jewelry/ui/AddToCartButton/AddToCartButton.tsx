@@ -1,8 +1,19 @@
+"use client";
+
+import { ShoppingCart } from "lucide-react";
+import { addToCartAction, useCartAction } from "~/features/cart";
+
 interface AddToCartButtonProps {
+  jewelryId: number;
   isLoggedIn: boolean;
 }
 
-export function AddToCartButton({ isLoggedIn }: AddToCartButtonProps) {
+export function AddToCartButton({
+  jewelryId,
+  isLoggedIn,
+}: AddToCartButtonProps) {
+  const { execute, isPending } = useCartAction(addToCartAction);
+
   if (!isLoggedIn) {
     return null;
   }
@@ -10,9 +21,12 @@ export function AddToCartButton({ isLoggedIn }: AddToCartButtonProps) {
   return (
     <button
       type="button"
-      className="flex-1 px-3 py-2 rounded border border-gray-200 bg-dark text-white text-sm font-medium hover:opacity-85 transition disabled:opacity-50 disabled:pointer-events-none"
+      onClick={() => execute(jewelryId)}
+      disabled={isPending}
+      className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded border border-dark bg-dark text-white text-sm font-medium hover:bg-black transition disabled:opacity-50 disabled:pointer-events-none"
     >
-      Add to cart
+      <span>Add to cart</span>
+      <ShoppingCart size={16} strokeWidth={1.8} />
     </button>
   );
 }

@@ -1,6 +1,7 @@
 import { CatalogPage } from "~/_pages/catalog";
+import {Metadata} from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Collection — Lune",
   description: "Explore our jewelry collections.",
 };

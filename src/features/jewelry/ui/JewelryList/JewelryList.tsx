@@ -12,13 +12,17 @@ interface JewelryListProps {
   jewelries: JewelryItem[];
   isLoggedIn: boolean;
   isAdmin: boolean;
+  addedJewelryIds: number[];
 }
 
 export default function JewelryList({
   jewelries,
   isLoggedIn,
   isAdmin,
+  addedJewelryIds,
 }: JewelryListProps) {
+  const addedIdsSet = new Set(addedJewelryIds);
+
   return (
     <ul
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
@@ -34,6 +38,7 @@ export default function JewelryList({
             image={jewelry.image}
             isLoggedIn={isLoggedIn}
             isAdmin={isAdmin}
+            isAdded={addedIdsSet.has(jewelry.id)}
           />
         </li>
       ))}

@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { cartCount } from "~/entities/cart/model/cart.model";
 
-export const CartIcon = () => {
+interface CartIconProps {
+  count: number;
+}
+
+export const CartIcon = ({ count }: CartIconProps) => {
   return (
     <Link
       href="/cart"
@@ -22,9 +25,9 @@ export const CartIcon = () => {
         <path d="M16 10a4 4 0 0 1-8 0" />
       </svg>
 
-      {cartCount > 0 && (
+      {count > 0 && (
         <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-black">
-          {cartCount}
+          {count}
         </span>
       )}
     </Link>

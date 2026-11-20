@@ -11,12 +11,14 @@ interface JewelryDetailProps {
   jewelry: PrismaJewelry | null;
   isLoggedIn: boolean;
   isAdmin: boolean;
+  isAdded: boolean;
 }
 
 export function JewelryDetail({
   jewelry,
   isLoggedIn,
   isAdmin,
+  isAdded,
 }: JewelryDetailProps) {
   if (!jewelry) {
     return <JewelryNotFound />;
@@ -44,6 +46,7 @@ export function JewelryDetail({
                 id={jewelry.id}
                 isLoggedIn={isLoggedIn}
                 isAdmin={isAdmin}
+                isAdded={isAdded}
               />
 
               <JewelryDescription name={jewelry.name} />

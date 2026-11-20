@@ -1,8 +1,9 @@
 import { RegisterPage } from "~/_pages/register";
 import { getCurrentSession } from "~/shared/lib/session";
 import { redirect } from "next/navigation";
+import {Metadata} from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Register — Lune",
   description: "Create a new Lune Fine Jewelry account.",
 };

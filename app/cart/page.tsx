@@ -1,8 +1,9 @@
 import { CartPage } from "~/_pages/cart";
 import { getCurrentSession } from "~/shared/lib/session";
 import { redirect } from "next/navigation";
+import {Metadata} from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Cart — Lune",
   description: "Your shopping cart.",
 };

@@ -5,6 +5,7 @@ import { getJewelries } from "~/features/jewelry/api/queries";
 import { mapPrismaJewelryToItem } from "~/features/jewelry/model/jewelry.mappers";
 import { JewelryList } from "~/features/jewelry/ui/JewelryList";
 import { Pagination } from "~/shared/ui/Pagination";
+import { prisma } from "@/lib/prisma";
 
 interface CatalogPageProps {
   searchParams: Promise<{ page?: string }>;
@@ -28,6 +29,19 @@ export default async function CatalogPage({
 
   const mappedJewelries = jewelries.map(mapPrismaJewelryToItem);
 
+  let addedJewelryIds: number[] = [];
+  if (session?.user) {
+    const cartItems = await prisma.cartItem.findMany({
+      where: {
+        cart: {
+          userId: session.user.id,
+        },
+      },
+      select: { jewelryId: true },
+    });
+    addedJewelryIds = cartItems.map((item) => item.jewelryId);
+  }
+
   return (
     <main className="bg-white px-4 py-8 custom-bg-gold">
       <div className="max-w-7xl mx-auto">
@@ -48,6 +62,7 @@ export default async function CatalogPage({
           jewelries={mappedJewelries}
           isLoggedIn={isLoggedIn}
           isAdmin={admin}
+          addedJewelryIds={addedJewelryIds}
         />
 
         <Pagination
