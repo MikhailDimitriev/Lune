@@ -8,7 +8,7 @@ interface JewelryPageProps {
   isAdmin: boolean;
 }
 
-export function JewelryPage({
+export default function JewelryPage({
   jewelry,
   isLoggedIn,
   isAdmin,

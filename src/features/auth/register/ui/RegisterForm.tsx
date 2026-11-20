@@ -8,11 +8,9 @@ import { Button } from "~/shared/ui/button";
 import { registerAction, type RegisterResult } from "../api/register";
 import Link from "next/link";
 
-export interface RegisterFormProps {
-  loading?: boolean;
-}
+export interface RegisterFormProps {}
 
-export function RegisterForm({ loading }: RegisterFormProps = {}) {
+export function RegisterForm() {
   const router = useRouter();
   const [state, formAction, isPending] = useActionState<RegisterResult, FormData>(
     registerAction,
@@ -49,7 +47,7 @@ export function RegisterForm({ loading }: RegisterFormProps = {}) {
         autoComplete="email"
         placeholder="email@example.com"
         required
-        disabled={loading || isPending}
+        disabled={isPending}
       />
       <Input
         label="Password"
@@ -59,13 +57,13 @@ export function RegisterForm({ loading }: RegisterFormProps = {}) {
         autoComplete="new-password"
         placeholder="••••••••"
         required
-        disabled={loading || isPending}
+        disabled={isPending}
       />
       <Button
         type="submit"
         variant="primary"
         fullWidth
-        disabled={loading || isPending}
+        disabled={isPending}
         className="py-3"
       >
         {isPending ? "Creating..." : "Register"}

@@ -1,6 +1,3 @@
-export const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/catalog", label: "Collection" },
-  { to: "/about", label: "About" },
-  { to: "/contacts", label: "Contacts" },
-];
+import { NAVIGATIONS_LINKS } from "~/shared/lib/navigation";
+
+export const navLinks = NAVIGATIONS_LINKS;

@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { addJewelryAction, type AddJewelryResult } from "~/features/jewelry";
+import { addJewelryAction, type AddJewelryResult } from "../api/addJewelry";
 
 interface UseJewelryFormOptions {
   initialName?: string;

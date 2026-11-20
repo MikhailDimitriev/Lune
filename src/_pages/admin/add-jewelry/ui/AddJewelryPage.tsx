@@ -1,5 +1,6 @@
 import { getCurrentSession } from "~/shared/lib/session";
 import { redirect } from "next/navigation";
+import { isAdmin } from "~/shared/lib/auth";
 
 import { AddJewelryForm } from "~/features/jewelry/ui/AddJewelryForm";
 
@@ -10,7 +11,7 @@ export default async function AddJewelryPage() {
     redirect("/login");
   }
 
-  if (session.user.role !== "ADMIN") {
+  if (!isAdmin(session.user)) {
     redirect("/");
   }
 

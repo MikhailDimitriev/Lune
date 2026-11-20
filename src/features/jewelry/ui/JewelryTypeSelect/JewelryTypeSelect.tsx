@@ -1,10 +1,9 @@
 "use client";
 
-import { VALID_JEWELRY_TYPES, JEWELRY_TYPE_LABELS } from "../../lib/constants";
-
 interface JewelryTypeSelectProps {
   value: string;
   onChange: (value: string) => void;
+  options: { value: string; label: string }[];
   required?: boolean;
   disabled?: boolean;
 }
@@ -12,6 +11,7 @@ interface JewelryTypeSelectProps {
 export function JewelryTypeSelect({
   value,
   onChange,
+  options,
   required = true,
   disabled = false,
 }: JewelryTypeSelectProps) {
@@ -29,9 +29,9 @@ export function JewelryTypeSelect({
         <option className="text-gray-500" value="" disabled>
           Select jewelry type
         </option>
-        {VALID_JEWELRY_TYPES.map((type) => (
-          <option key={type} value={type}>
-            {JEWELRY_TYPE_LABELS[type]}
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
           </option>
         ))}
       </select>

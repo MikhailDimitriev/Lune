@@ -1,2 +1,2 @@
 export { default as CatalogPage } from "./CatalogPage";
-export { JewelryPage } from "./JewelryPage";
+export { default as JewelryPage } from "./JewelryPage";

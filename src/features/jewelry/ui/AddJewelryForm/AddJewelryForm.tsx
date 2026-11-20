@@ -3,10 +3,11 @@
 import { Input } from "~/shared/ui/input";
 import { JewelryImageUpload } from "~/features/jewelry";
 import { JewelryTypeSelect } from "~/features/jewelry";
+import { VALID_JEWELRY_TYPES, JEWELRY_TYPE_LABELS } from "../../lib/constants";
 import { AddJewelryButton } from "../AddJewelryButton";
 import { FormError } from "../FormError";
 import { useJewelryForm } from "~/features/jewelry";
-import {BackButton} from "~/shared/ui/back-button";
+import { BackButton } from "~/shared/ui/back-button";
 
 export function AddJewelryForm() {
   const {
@@ -59,6 +60,10 @@ export function AddJewelryForm() {
       <JewelryTypeSelect
         value={type}
         onChange={setType}
+        options={VALID_JEWELRY_TYPES.map((type) => ({
+          value: type,
+          label: JEWELRY_TYPE_LABELS[type],
+        }))}
         required
         disabled={isPending}
       />

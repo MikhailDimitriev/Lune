@@ -2,10 +2,11 @@
 
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { ActionResult } from "~/shared/lib/types";
 
-export type LoginResult =
-  | { success: true }
-  | { success: false; error: string };
+export type LoginResult = ActionResult & {
+  data?: { userId: string };
+};
 
 export async function loginAction(
   _prevState: LoginResult,

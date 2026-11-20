@@ -1,19 +1,9 @@
-export const SOCIALS_LINKS = [
-  { name: "Instagram", href: "https://www.instagram.com" },
-  { name: "Facebook", href: "https://www.facebook.com" },
-  { name: "Pinterest", href: "https://www.pinterest.com" },
-];
+import {
+  NAVIGATIONS_LINKS as SHARED_NAVIGATIONS_LINKS,
+  STATIC_LINKS as SHARED_STATIC_LINKS,
+  SOCIALS_LINKS as SHARED_SOCIALS_LINKS,
+} from "~/shared/lib/navigation";
 
-export const NAVIGATIONS_LINKS = [
-  { to: "/", label: "Home" },
-  { to: "/catalog", label: "Collection" },
-  { to: "/about", label: "About" },
-  { to: "/contacts", label: "Contact" },
-];
-
-export const STATIC_LINKS = [
-  { to: "/about", label: "About us" },
-  { to: "/craftsmanship", label: "Craftsmanship" },
-  { to: "/contacts", label: "Contact us" },
-  { to: "/faq", label: "FAQ" },
-];
+export const SOCIALS_LINKS = SHARED_SOCIALS_LINKS;
+export const NAVIGATIONS_LINKS = SHARED_NAVIGATIONS_LINKS;
+export const STATIC_LINKS = SHARED_STATIC_LINKS;

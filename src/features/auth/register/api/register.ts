@@ -2,12 +2,13 @@
 
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { ActionResult } from "~/shared/lib/types";
 
 const MIN_PASSWORD_LENGTH = 8;
 
-export type RegisterResult =
-  | { success: true }
-  | { success: false; error: string };
+export type RegisterResult = ActionResult & {
+  data?: { userId: string };
+};
 
 export async function registerAction(
   _prevState: RegisterResult,

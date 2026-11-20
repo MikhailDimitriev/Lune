@@ -5,12 +5,15 @@ import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
+import { ActionResult } from "~/shared/lib/types";
+import { isAdmin } from "~/shared/lib/auth";
+import { VALID_JEWELRY_TYPES } from "../lib/constants";
 
-const VALID_TYPES = ["necklace", "earring", "ring", "bracelet"];
+const VALID_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
 
-export type AddJewelryResult =
-  | { success: true }
-  | { success: false; error: string };
+export type AddJewelryResult = ActionResult & {
+  data?: { jewelryId: number };
+};
 
 export async function addJewelryAction(
   _prevState: AddJewelryResult,
@@ -22,7 +25,7 @@ export async function addJewelryAction(
     redirect("/login");
   }
 
-  if (session.user.role !== "ADMIN") {
+  if (!isAdmin(session.user)) {
     redirect("/");
   }
 
@@ -40,11 +43,10 @@ export async function addJewelryAction(
     return { success: false, error: "Price must be a positive number" };
   }
 
-  if (!VALID_TYPES.includes(type)) {
+  if (!VALID_JEWELRY_TYPES.includes(type as (typeof VALID_JEWELRY_TYPES)[number])) {
     return { success: false, error: "Invalid jewelry type" };
   }
 
-  const VALID_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
   const fileName = image.name.toLowerCase();
   const hasValidExtension = VALID_IMAGE_EXTENSIONS.some((ext) =>
     fileName.endsWith(ext),
@@ -66,7 +68,7 @@ export async function addJewelryAction(
 
   const imageUrl = `/jewelry/${uniqueName}`;
 
-  await prisma.jewelry.create({
+  const jewelry = await prisma.jewelry.create({
     data: {
       name,
       price,

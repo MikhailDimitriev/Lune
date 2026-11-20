@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getCurrentSession } from "~/shared/lib/session";
+import { isAdmin } from "~/shared/lib/auth";
 import { getJewelries } from "~/features/jewelry/api/queries";
+import { mapPrismaJewelryToItem } from "~/features/jewelry/model/jewelry.mappers";
 import { JewelryList } from "~/features/jewelry/ui/JewelryList";
 import { Pagination } from "~/shared/ui/Pagination";
 
@@ -17,20 +19,14 @@ export default async function CatalogPage({
 
   const session = await getCurrentSession();
   const isLoggedIn = !!session?.user;
-  const isAdmin = session?.user?.role === "ADMIN";
+  const admin = isAdmin(session?.user);
 
   const { jewelries, totalPages } = await getJewelries({
     page,
     limit,
   });
 
-  const mappedJewelries = jewelries.map((j) => ({
-    id: j.id,
-    name: j.name,
-    price: j.price.toNumber(),
-    image: j.image,
-    type: j.type,
-  }));
+  const mappedJewelries = jewelries.map(mapPrismaJewelryToItem);
 
   return (
     <main className="bg-white px-4 py-8 custom-bg-gold">
@@ -39,7 +35,7 @@ export default async function CatalogPage({
           Jewelry Collection
         </h1>
 
-        {isAdmin && (
+        {admin && (
           <Link
             href="/admin/add-jewelry"
             className="w-1/3 text-center mt-4 px-4 py-2 bg-dark text-white rounded hover:bg-black/80 transition mb-8 block mx-auto"
@@ -51,7 +47,7 @@ export default async function CatalogPage({
         <JewelryList
           jewelries={mappedJewelries}
           isLoggedIn={isLoggedIn}
-          isAdmin={isAdmin}
+          isAdmin={admin}
         />
 
         <Pagination
