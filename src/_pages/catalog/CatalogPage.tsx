@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { getCurrentSession } from "~/shared/lib/session";
 import { isAdmin } from "~/shared/lib/auth";
-import { getJewelries } from "~/features/jewelry/api/queries";
-import { mapPrismaJewelryToItem } from "~/features/jewelry/model/jewelry.mappers";
-import { JewelryList } from "~/features/jewelry/ui/JewelryList";
+import { getJewelries } from "~/features/jewelry/server";
+import { JewelryList } from "~/features/jewelry";
+import { getUserCartJewelryIds } from "~/features/cart/server";
+import { mapPrismaJewelryToItem } from "~/entities/jewelry";
 import { Pagination } from "~/shared/ui/Pagination";
-import { prisma } from "@/lib/prisma";
 
 interface CatalogPageProps {
   searchParams: Promise<{ page?: string }>;
@@ -29,18 +29,9 @@ export default async function CatalogPage({
 
   const mappedJewelries = jewelries.map(mapPrismaJewelryToItem);
 
-  let addedJewelryIds: number[] = [];
-  if (session?.user) {
-    const cartItems = await prisma.cartItem.findMany({
-      where: {
-        cart: {
-          userId: session.user.id,
-        },
-      },
-      select: { jewelryId: true },
-    });
-    addedJewelryIds = cartItems.map((item) => item.jewelryId);
-  }
+  const addedJewelryIds = session?.user
+    ? await getUserCartJewelryIds(session.user.id)
+    : [];
 
   return (
     <main className="bg-white px-4 py-8 custom-bg-gold">

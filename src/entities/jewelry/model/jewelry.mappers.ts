@@ -1,4 +1,4 @@
-import { Jewelry as PrismaJewelry } from "@/lib/generated/prisma/client";
+import type { Jewelry as PrismaJewelry } from "@/lib/generated/prisma/client";
 
 export interface JewelryItem {
   id: number;

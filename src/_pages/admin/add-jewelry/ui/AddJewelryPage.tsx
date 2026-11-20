@@ -2,7 +2,7 @@ import { getCurrentSession } from "~/shared/lib/session";
 import { redirect } from "next/navigation";
 import { isAdmin } from "~/shared/lib/auth";
 
-import { AddJewelryForm } from "~/features/jewelry/ui/AddJewelryForm";
+import { AddJewelryForm } from "~/features/jewelry";
 
 export default async function AddJewelryPage() {
   const session = await getCurrentSession();

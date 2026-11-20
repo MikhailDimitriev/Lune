@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getJewelryById } from "~/features/jewelry/api/queries";
+import { getJewelryById } from "~/features/jewelry/server";
 import { JewelryPage } from "~/_pages/catalog";
 
 interface ProductPageProps {

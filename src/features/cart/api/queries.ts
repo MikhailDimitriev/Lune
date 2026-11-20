@@ -16,3 +16,26 @@ export async function isJewelryInUserCart(
 
   return Boolean(cartItem);
 }
+
+export async function getUserCartWithItems(userId: string) {
+  return prisma.cart.findUnique({
+    where: { userId },
+    include: {
+      items: {
+        orderBy: { id: "desc" },
+        include: { jewelry: true },
+      },
+    },
+  });
+}
+
+export async function getUserCartJewelryIds(
+  userId: string,
+): Promise<number[]> {
+  const items = await prisma.cartItem.findMany({
+    where: { cart: { userId } },
+    select: { jewelryId: true },
+  });
+
+  return items.map((item) => item.jewelryId);
+}

@@ -1,6 +1,6 @@
-import { getJewelryById } from "~/features/jewelry/api/queries";
-import { isJewelryInUserCart } from "~/features/cart/api/queries";
-import { JewelryDetail } from "~/features/jewelry/ui/JewelryDetail";
+import { getJewelryById } from "~/features/jewelry/server";
+import { JewelryDetail } from "~/features/jewelry";
+import { isJewelryInUserCart } from "~/features/cart/server";
 import { getCurrentSession } from "~/shared/lib/session";
 import { isAdmin } from "~/shared/lib/auth";
 
