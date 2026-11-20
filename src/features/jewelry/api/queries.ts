@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function getJewelries({
   page = 1,
-  limit = 20,
+  limit = 12,
 }: { page?: number; limit?: number } = {}) {
   const skip = (page - 1) * limit;
 

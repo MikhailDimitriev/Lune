@@ -16,7 +16,7 @@ export default async function CatalogPage({
 }: CatalogPageProps) {
   const { page: pageParam } = await searchParams;
   const page = Math.max(1, parseInt(pageParam ?? "1", 10));
-  const limit = 20;
+  const limit = 12;
 
   const session = await getCurrentSession();
   const isLoggedIn = !!session?.user;

@@ -82,7 +82,7 @@ export default function Pagination({
             className={`w-8 h-8 rounded flex items-center justify-center border ${
               isActive
                 ? "bg-dark text-white border-dark"
-                : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition"
+                : "border-gray-200 bg-white text-gray-700 hover:bg-gray-100 transition"
             }`}
           >
             {page}
@@ -93,7 +93,7 @@ export default function Pagination({
       <button
         onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
-        className="px-3 py-1.5 rounded border border-gray-200 bg-white text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition"
+        className="px-3 py-1.5 rounded border border-gray-200 bg-white text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 transition"
       >
         Next
       </button>
