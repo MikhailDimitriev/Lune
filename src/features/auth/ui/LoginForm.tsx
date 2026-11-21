@@ -46,6 +46,7 @@ export function LoginForm() {
         name="password"
         autoComplete="current-password"
         placeholder="••••••••"
+        enablePasswordToggle
         required
         disabled={isPending}
       />

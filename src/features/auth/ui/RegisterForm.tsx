@@ -54,6 +54,7 @@ export function RegisterForm() {
         name="password"
         autoComplete="new-password"
         placeholder="••••••••"
+        enablePasswordToggle
         required
         disabled={isPending}
       />
