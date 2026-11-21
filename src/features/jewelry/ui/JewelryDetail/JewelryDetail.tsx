@@ -1,11 +1,11 @@
-import { Jewelry as PrismaJewelry } from "@/lib/generated/prisma/client";
+import type { Jewelry as PrismaJewelry } from "~/shared/db";
 
 import { BackButton } from "~/shared/ui/back-button";
-import { JewelryImage } from "~/features/jewelry/ui/JewelryImage";
-import { JewelryInfo } from "~/features/jewelry/ui/JewelryInfo";
-import { JewelryNotFound } from "~/features/jewelry/ui/JewelryNotFound";
-import { JewelryActions } from "~/features/jewelry/ui/JewelryActions";
-import { JewelryDescription } from "~/features/jewelry/ui/JewelryDescription";
+import { JewelryImage } from "../JewelryImage";
+import { JewelryInfo } from "../JewelryInfo";
+import { JewelryNotFound } from "../JewelryNotFound";
+import { JewelryActions } from "../JewelryActions";
+import { JewelryDescription } from "../JewelryDescription";
 
 interface JewelryDetailProps {
   jewelry: PrismaJewelry | null;

@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { signOut } from "next-auth/react";
+
 import { Logo } from "~/shared/ui/Logo";
 import { CartIcon } from "~/entities/cart";
 import { useHeaderState } from "~/widgets/header/model/hooks/useHeaderState";
 import NavigationsLinksList from "~/widgets/header/ui/NavigationsLinksList/NavigationsLinksList";
-import Link from "next/link";
-import { signOut } from "next-auth/react";
-import { useEffect, useState } from "react";
 
 export interface HeaderClientProps {
   isAuth: boolean;
@@ -15,14 +15,13 @@ export interface HeaderClientProps {
 
 export function HeaderClient({ isAuth, count }: HeaderClientProps) {
   const solid = useHeaderState();
-  const [cartCount, setCartCount] = useState(count);
-
-  useEffect(() => {
-    setCartCount(count);
-  }, [count]);
 
   const handleSignOut = async () => {
-    await signOut();
+    try {
+      await signOut();
+    } catch (error) {
+      console.error("Sign out failed", error);
+    }
   };
 
   return (
@@ -40,7 +39,7 @@ export function HeaderClient({ isAuth, count }: HeaderClientProps) {
       <div className="flex items-center gap-12">
         {isAuth ? (
           <>
-            <CartIcon count={cartCount} />
+            <CartIcon count={count} />
             <button
               onClick={handleSignOut}
               className="text-[12px] font-medium tracking-[0.2em] uppercase lg:gap-20 lg:text-[13px] hover:text-gold transition-colors"

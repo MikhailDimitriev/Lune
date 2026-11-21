@@ -53,7 +53,7 @@ next-env.d.ts
 .vscode/
 
 # prisma generated client
-lib/generated/prisma/
+src/shared/db/generated/
 
 # user uploaded images
 /public/jewelry/

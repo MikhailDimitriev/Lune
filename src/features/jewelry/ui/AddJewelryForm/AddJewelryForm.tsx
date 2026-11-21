@@ -1,23 +1,17 @@
 "use client";
 
 import { Input } from "~/shared/ui/input";
+import { BackButton } from "~/shared/ui/back-button";
+import { VALID_JEWELRY_TYPES, JEWELRY_TYPE_LABELS } from "../../lib/constants";
+import { useJewelryForm } from "~/features/jewelry";
 import { JewelryImageUpload } from "~/features/jewelry";
 import { JewelryTypeSelect } from "~/features/jewelry";
-import { VALID_JEWELRY_TYPES, JEWELRY_TYPE_LABELS } from "../../lib/constants";
 import { AddJewelryButton } from "../AddJewelryButton";
 import { FormError } from "../FormError";
-import { useJewelryForm } from "~/features/jewelry";
-import { BackButton } from "~/shared/ui/back-button";
 
 export function AddJewelryForm() {
   const {
     formAction,
-    name,
-    setName,
-    price,
-    setPrice,
-    type,
-    setType,
     selectedFileName,
     handleFileChange,
     handleRemoveFile,
@@ -36,8 +30,6 @@ export function AddJewelryForm() {
         name="name"
         type="text"
         placeholder="Jewelry name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
         required
         disabled={isPending}
       />
@@ -46,8 +38,6 @@ export function AddJewelryForm() {
         name="price"
         type="number"
         placeholder="0.00"
-        value={price}
-        onChange={(event) => setPrice(event.target.value)}
         required
         disabled={isPending}
       />
@@ -58,8 +48,6 @@ export function AddJewelryForm() {
         isPending={isPending}
       />
       <JewelryTypeSelect
-        value={type}
-        onChange={setType}
         options={VALID_JEWELRY_TYPES.map((type) => ({
           value: type,
           label: JEWELRY_TYPE_LABELS[type],

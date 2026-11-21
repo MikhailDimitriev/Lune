@@ -1,1 +1,1 @@
-export * from "./cart.model";
+export { sumJewelryPrices } from "./cart.model";

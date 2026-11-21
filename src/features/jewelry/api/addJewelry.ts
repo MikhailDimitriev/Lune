@@ -1,10 +1,11 @@
 "use server";
 
 import { getCurrentSession } from "~/shared/lib/session";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "~/shared/db";
 import { redirect } from "next/navigation";
-import { writeFile, mkdir } from "fs/promises";
+import { writeFile, mkdir, unlink } from "fs/promises";
 import { join } from "path";
+import { randomUUID } from "node:crypto";
 import { ActionResult } from "~/shared/lib/types";
 import { isAdmin } from "~/shared/lib/auth";
 import { VALID_JEWELRY_TYPES } from "../lib/constants";
@@ -32,14 +33,14 @@ export async function addJewelryAction(
   const name = formData.get("name") as string | undefined;
   const priceStr = formData.get("price") as string | undefined;
   const type = formData.get("type") as string | undefined;
-  const image = formData.get("image") as File | null;
+  const imageValue = formData.get("image");
 
-  if (!name || !priceStr || !type || !image) {
+  if (!name || !priceStr || !type || !imageValue) {
     return { success: false, error: "All fields are required" };
   }
 
-  const price = parseFloat(priceStr);
-  if (isNaN(price) || price <= 0) {
+  const price = Number(priceStr);
+  if (!Number.isFinite(price) || price <= 0) {
     return { success: false, error: "Price must be a positive number" };
   }
 
@@ -47,12 +48,15 @@ export async function addJewelryAction(
     return { success: false, error: "Invalid jewelry type" };
   }
 
-  const fileName = image.name.toLowerCase();
-  const hasValidExtension = VALID_IMAGE_EXTENSIONS.some((ext) =>
-    fileName.endsWith(ext),
-  );
+  if (!(imageValue instanceof File)) {
+    return { success: false, error: "Only images can be uploaded" };
+  }
 
-  if (!(image instanceof File) || !hasValidExtension) {
+  const image = imageValue;
+  const fileName = image.name.toLowerCase();
+  const extension = VALID_IMAGE_EXTENSIONS.find((ext) => fileName.endsWith(ext));
+
+  if (!extension || !image.type.startsWith("image/")) {
     return { success: false, error: "Only images can be uploaded" };
   }
 
@@ -62,20 +66,25 @@ export async function addJewelryAction(
   const uploadDir = join(process.cwd(), "public", "jewelry");
   await mkdir(uploadDir, { recursive: true });
 
-  const uniqueName = `${Date.now()}-${image.name.replace(/\s+/g, "_")}`;
+  const uniqueName = `${randomUUID()}${extension}`;
   const filePath = join(uploadDir, uniqueName);
   await writeFile(filePath, buffer);
 
   const imageUrl = `/jewelry/${uniqueName}`;
 
-  const jewelry = await prisma.jewelry.create({
-    data: {
-      name,
-      price,
-      type,
-      image: imageUrl,
-    },
-  });
+  try {
+    await prisma.jewelry.create({
+      data: {
+        name,
+        price,
+        type,
+        image: imageUrl,
+      },
+    });
+  } catch (error) {
+    await unlink(filePath).catch(() => undefined);
+    throw error;
+  }
 
   redirect("/admin/add-jewelry");
 }

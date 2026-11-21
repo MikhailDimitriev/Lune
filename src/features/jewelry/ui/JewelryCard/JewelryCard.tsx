@@ -3,15 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Settings } from "lucide-react";
-import { AddToCartButton } from "../AddToCartButton";
-import { RemoveFromCartButton } from "~/features/jewelry/ui";
+import { AddToCartButton, RemoveFromCartButton } from "~/entities/cart";
+import type { JewelryItem } from "~/entities/jewelry";
 
-interface JewelryCardProps {
-  id: number;
-  type: string;
-  price: number | string;
-  name: string;
-  image: string;
+interface JewelryCardProps extends JewelryItem {
   isLoggedIn: boolean;
   isAdmin: boolean;
   isAdded: boolean;
@@ -27,7 +22,7 @@ export default function JewelryCard({
   isAdmin,
   isAdded,
 }: JewelryCardProps) {
-  const formattedPrice = Number(price).toFixed(2);
+  const formattedPrice = price.toFixed(2);
 
   return (
     <article className="flex flex-col gap-2 bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition">

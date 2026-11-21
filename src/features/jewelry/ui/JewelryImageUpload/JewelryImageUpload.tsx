@@ -53,7 +53,10 @@ export function JewelryImageUpload({
             <p className="text-sm text-gray-900 font-medium">{selectedFileName}</p>
             <button
               type="button"
-              onClick={handleRemoveFile}
+              onClick={(event) => {
+                event.stopPropagation();
+                handleRemoveFile();
+              }}
               disabled={isPending}
               className="text-md text-red-500 hover:text-red-700 underline"
             >

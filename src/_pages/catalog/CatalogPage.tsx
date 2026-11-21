@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { getCurrentSession } from "~/shared/lib/session";
 import { isAdmin } from "~/shared/lib/auth";
-import { getJewelries } from "~/features/jewelry/server";
+import { parsePageParam } from "~/shared/lib/params";
+import { getJewelries } from "~/features/jewelry/index.server";
 import { JewelryList } from "~/features/jewelry";
-import { getUserCartJewelryIds } from "~/features/cart/server";
+import { getUserCartJewelryIds } from "~/entities/cart/index.server";
 import { mapPrismaJewelryToItem } from "~/entities/jewelry";
 import { Pagination } from "~/shared/ui/Pagination";
 
 interface CatalogPageProps {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 }
 
 export default async function CatalogPage({
   searchParams,
 }: CatalogPageProps) {
   const { page: pageParam } = await searchParams;
-  const page = Math.max(1, parseInt(pageParam ?? "1", 10));
+  const page = parsePageParam(pageParam);
   const limit = 12;
 
   const session = await getCurrentSession();

@@ -1,16 +1,12 @@
 "use client";
 
 interface JewelryTypeSelectProps {
-  value: string;
-  onChange: (value: string) => void;
   options: { value: string; label: string }[];
   required?: boolean;
   disabled?: boolean;
 }
 
 export function JewelryTypeSelect({
-  value,
-  onChange,
   options,
   required = true,
   disabled = false,
@@ -20,11 +16,9 @@ export function JewelryTypeSelect({
       <label className="block text-sm font-medium">Type</label>
       <select
         name="type"
-        value={value}
         required={required}
         disabled={disabled}
         className="block w-full text-sm text-gray-900 bg-white border border-gray-300 rounded-lg p-2"
-        onChange={(event) => onChange(event.target.value)}
       >
         <option className="text-gray-500" value="" disabled>
           Select jewelry type

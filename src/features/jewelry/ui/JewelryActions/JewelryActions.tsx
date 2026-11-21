@@ -1,6 +1,5 @@
-import { AddToCartButton } from "~/features/jewelry/ui/AddToCartButton";
-import { RemoveFromCartButton } from "~/features/jewelry/ui/RemoveFromCartButton";
-import { EditLink } from "~/features/jewelry/ui/EditLink";
+import { AddToCartButton, RemoveFromCartButton } from "~/entities/cart";
+import { EditLink } from "../EditLink";
 
 interface JewelryActionsProps {
   id: number;

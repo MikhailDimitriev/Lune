@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
-import { getJewelryById } from "~/features/jewelry/server";
+import { notFound } from "next/navigation";
+
+import { getJewelryById } from "~/features/jewelry/index.server";
+import { parsePositiveInt } from "~/shared/lib/params";
 import { JewelryPage } from "~/_pages/catalog";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
 
+function getValidJewelryId(id: string): number {
+  const jewelryId = parsePositiveInt(id);
+
+  if (jewelryId === null) {
+    notFound();
+  }
+
+  return jewelryId;
+}
+
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const jewelryId = parseInt(id, 10);
+  const jewelryId = getValidJewelryId((await params).id);
   const jewelry = await getJewelryById(jewelryId);
 
   if (!jewelry) {
@@ -22,13 +34,17 @@ export async function generateMetadata({
 
   return {
     title: `${jewelry.name} — Lune`,
-    description: `${jewelry.name} (${jewelry.type}) — ${Number(jewelry.price).toFixed(2)} USD.`,
+    description: `${jewelry.name} (${jewelry.type}) — ${jewelry.price.toNumber().toFixed(2)} USD.`,
   };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const { id } = await params;
-  const jewelryId = parseInt(id, 10);
+  const jewelryId = getValidJewelryId((await params).id);
+  const jewelry = await getJewelryById(jewelryId);
 
-  return <JewelryPage jewelryId={jewelryId} />;
+  if (!jewelry) {
+    notFound();
+  }
+
+  return <JewelryPage jewelry={jewelry} />;
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { BackButton } from "~/shared/ui/back-button";
 
 export function JewelryNotFound() {
@@ -19,12 +21,12 @@ export function JewelryNotFound() {
             The piece you&rsquo;re looking for doesn&rsquo;t exist or has been removed.
           </p>
 
-          <a
+          <Link
             href="/catalog"
             className="link-base star-after text-gold"
           >
             Explore collection
-          </a>
+          </Link>
         </div>
       </div>
     </main>

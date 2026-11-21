@@ -1,6 +1,8 @@
-import { sumJewelryPrices } from "~/entities/cart/model";
 import { mapPrismaJewelryToItem, type JewelryItem } from "~/entities/jewelry";
-import { getUserCartWithItems } from "~/features/cart/server";
+import {
+  getUserCartWithItems,
+  sumJewelryPrices,
+} from "~/entities/cart/index.server";
 
 export interface CartPageData {
   jewelries: JewelryItem[];

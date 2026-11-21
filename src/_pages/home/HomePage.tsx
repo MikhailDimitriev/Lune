@@ -1,9 +1,9 @@
-import { AboutSection } from "~/widgets/about-section";
-import { CollectionPreview } from "~/widgets/collection-preview";
-import { CollectionsSection } from "~/widgets/collections";
-import { CraftSection } from "~/widgets/craft-section";
-import { Hero } from "~/widgets/hero";
-import { ReviewsSection } from "~/widgets/reviews";
+import { AboutSection } from "./ui/about-section";
+import { CollectionPreview } from "./ui/collection-preview";
+import { CollectionsSection } from "./ui/collections";
+import { CraftSection } from "./ui/craft-section";
+import { Hero } from "./ui/hero";
+import { ReviewsSection } from "./ui/reviews";
 
 export default function HomePage() {
   return (

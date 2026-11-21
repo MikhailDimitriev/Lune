@@ -1,6 +1,6 @@
 import { getCurrentSession } from "~/shared/lib/session";
+import { getCartItemCount } from "~/entities/cart/index.server";
 import { HeaderClient } from "./HeaderClient";
-import { prisma } from "@/lib/prisma";
 
 export const Header = async () => {
   const session = await getCurrentSession();
@@ -8,13 +8,7 @@ export const Header = async () => {
 
   let cartItemCount = 0;
   if (session?.user) {
-    cartItemCount = await prisma.cartItem.count({
-      where: {
-        cart: {
-          userId: session.user.id,
-        },
-      },
-    });
+    cartItemCount = await getCartItemCount(session.user.id);
   }
 
   return <HeaderClient isAuth={isAuth} count={cartItemCount} />;

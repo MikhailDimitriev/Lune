@@ -1,12 +1,5 @@
+import type { JewelryItem } from "~/entities/jewelry";
 import { JewelryCard } from "../JewelryCard";
-
-interface JewelryItem {
-  id: number;
-  type: string;
-  price: number | string;
-  name: string;
-  image: string;
-}
 
 interface JewelryListProps {
   jewelries: JewelryItem[];

@@ -1,6 +1,15 @@
-import { LoginForm } from "~/features/auth/login";
+import { redirect } from "next/navigation";
 
-export default function LoginPage() {
+import { getCurrentSession } from "~/shared/lib/session";
+import { LoginForm } from "~/features/auth";
+
+export default async function LoginPage() {
+  const session = await getCurrentSession();
+
+  if (session?.user) {
+    redirect("/");
+  }
+
   return (
     <main className="bg-dark flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">

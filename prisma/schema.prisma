@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../lib/generated/prisma"
+  output   = "../src/shared/db/generated"
 }
 
 datasource db {
@@ -32,6 +32,8 @@ model CartItem {
 
   cartId Int
   cart   Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, jewelryId])
 }
 
 model Jewelry {

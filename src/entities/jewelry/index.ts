@@ -1,1 +1,4 @@
-export * from "./model/jewelry.mappers";
+export {
+  mapPrismaJewelryToItem,
+  type JewelryItem,
+} from "./model/jewelry.mappers";

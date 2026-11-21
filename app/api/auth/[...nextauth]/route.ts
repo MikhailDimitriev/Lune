@@ -1,5 +1,5 @@
 export const runtime = "nodejs";
 
-import { handlers } from "@/auth";
+import { handlers } from "~/shared/auth";
 
 export const { GET, POST } = handlers;

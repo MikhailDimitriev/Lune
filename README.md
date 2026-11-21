@@ -18,7 +18,17 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Fonts are loaded directly from Google Fonts in `app/layout.tsx` via `<link>` tags: Inter for UI text and Playfair Display for display headings.
+
+## Database
+
+Prisma Client is generated into `src/shared/db/generated` and regenerated automatically via `postinstall`. Useful scripts:
+
+```bash
+npm run db:generate
+npm run db:migrate
+npm run db:push
+```
 
 ## Learn More
 

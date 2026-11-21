@@ -1,4 +1,4 @@
-import { Prisma } from "@/lib/generated/prisma/client";
+import { Prisma } from "~/shared/db";
 
 export function sumJewelryPrices(
   items: Array<{ jewelry: { price: Prisma.Decimal } }>,

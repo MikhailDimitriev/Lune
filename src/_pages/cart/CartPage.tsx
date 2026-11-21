@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+
 import { getCurrentSession } from "~/shared/lib/session";
 import { isAdmin } from "~/shared/lib/auth";
 import { JewelryList } from "~/features/jewelry";
@@ -6,9 +8,12 @@ import { getCartPageData } from "./model/cartPage.model";
 
 export default async function CartPage() {
   const session = await getCurrentSession();
-  const cartData = session?.user
-    ? await getCartPageData(session.user.id)
-    : null;
+
+  if (!session?.user) {
+    redirect("/login?callbackUrl=/cart");
+  }
+
+  const cartData = await getCartPageData(session.user.id);
 
   if (!cartData || cartData.jewelries.length === 0) {
     return (
@@ -37,8 +42,8 @@ export default async function CartPage() {
 
         <JewelryList
           jewelries={cartData.jewelries}
-          isLoggedIn={Boolean(session?.user)}
-          isAdmin={isAdmin(session?.user)}
+          isLoggedIn
+          isAdmin={isAdmin(session.user)}
           addedJewelryIds={cartData.addedJewelryIds}
         />
 
