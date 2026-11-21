@@ -12,9 +12,9 @@ export default async function CartPage() {
 
   if (!cartData || cartData.jewelries.length === 0) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-white px-4">
+      <main className="flex min-h-[70vh] items-center justify-center custom-bg-gold px-4">
         <div className="space-y-6 text-center">
-          <p className="text-sm tracking-[0.25em] text-gray-500 uppercase">
+          <p className="text-sm tracking-[0.25em] text-dark uppercase">
             Your cart is empty
           </p>
           <Link
