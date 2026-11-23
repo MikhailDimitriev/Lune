@@ -3,20 +3,32 @@ import { getCurrentSession } from "~/shared/lib/session";
 import { isAdmin } from "~/shared/lib/auth";
 import { parsePageParam } from "~/shared/lib/params";
 import { getJewelries } from "~/features/jewelry/index.server";
-import { JewelryList } from "~/features/jewelry";
+import {
+  CatalogFilters,
+  JewelryList,
+  parseSortParam,
+  parseTypeParam,
+} from "~/features/jewelry";
 import { getUserCartJewelryIds } from "~/entities/cart/index.server";
 import { mapPrismaJewelryToItem } from "~/entities/jewelry";
 import { Pagination } from "~/shared/ui/Pagination";
 
 interface CatalogPageProps {
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{
+    page?: string | string[];
+    sort?: string | string[];
+    type?: string | string[];
+  }>;
 }
 
 export default async function CatalogPage({
   searchParams,
 }: CatalogPageProps) {
-  const { page: pageParam } = await searchParams;
+  const { page: pageParam, sort: sortParam, type: typeParam } =
+    await searchParams;
   const page = parsePageParam(pageParam);
+  const sort = parseSortParam(sortParam);
+  const type = parseTypeParam(typeParam);
   const limit = 12;
 
   const session = await getCurrentSession();
@@ -26,6 +38,8 @@ export default async function CatalogPage({
   const { jewelries, totalPages } = await getJewelries({
     page,
     limit,
+    sort,
+    type,
   });
 
   const mappedJewelries = jewelries.map(mapPrismaJewelryToItem);
@@ -49,6 +63,8 @@ export default async function CatalogPage({
             Add jewelry
           </Link>
         )}
+
+        <CatalogFilters sort={sort} type={type} />
 
         <JewelryList
           jewelries={mappedJewelries}

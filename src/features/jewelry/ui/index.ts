@@ -1,3 +1,4 @@
+export { CatalogFilters } from "./CatalogFilters";
 export { JewelryCard } from "./JewelryCard";
 export { JewelryList } from "./JewelryList";
 export { JewelryDetail } from "./JewelryDetail";

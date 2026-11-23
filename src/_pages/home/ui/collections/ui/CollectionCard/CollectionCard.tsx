@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { CollectionItemProps } from "../../model/collectionsLinks";
 
-export const CollectionCard = ({ name, category, image }: CollectionItemProps) => {
+export const CollectionCard = ({ name, type, image }: CollectionItemProps) => {
   return (
     <article className="h-full">
       <Link
-        href={`/catalog?category=${category}`}
+        href={`/catalog?type=${type}`}
         className="group flex aspect-3/4 w-full flex-col items-center justify-end overflow-hidden rounded-t-[25%] rounded-b-[10%] bg-cover bg-center p-5 text-center transition-transform duration-500 hover:scale-105"
         style={{
           backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.6), transparent), url(${image})`,

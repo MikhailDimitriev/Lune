@@ -5,7 +5,7 @@ const CollectionsList = () => {
   return (
     <div className="grid w-full grid-cols-2 gap-6 lg:grid-cols-4">
       {collectionsList.map((item) => (
-        <CollectionCard key={item.category} {...item} />
+        <CollectionCard key={item.type} {...item} />
       ))}
     </div>
   );

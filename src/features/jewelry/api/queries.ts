@@ -1,6 +1,12 @@
 import { cache } from "react";
 
 import { prisma } from "~/shared/db";
+import {
+  DEFAULT_SORT,
+  getSortOrderBy,
+  type JewelryType,
+  type SortValue,
+} from "../lib/catalogParams";
 
 const normalizePagination = (value: number | undefined, fallback: number) =>
   Number.isSafeInteger(value) && (value ?? 0) > 0 ? (value as number) : fallback;
@@ -8,18 +14,28 @@ const normalizePagination = (value: number | undefined, fallback: number) =>
 export async function getJewelries({
   page = 1,
   limit = 12,
-}: { page?: number; limit?: number } = {}) {
+  sort = DEFAULT_SORT,
+  type,
+}: {
+  page?: number;
+  limit?: number;
+  sort?: SortValue;
+  type?: JewelryType;
+} = {}) {
   const safePage = normalizePagination(page, 1);
   const safeLimit = normalizePagination(limit, 12);
   const skip = (safePage - 1) * safeLimit;
+  const where = type ? { type } : undefined;
+  const orderBy = getSortOrderBy(sort);
 
   const [jewelries, total] = await Promise.all([
     prisma.jewelry.findMany({
+      where,
       skip,
       take: safeLimit,
-      orderBy: { id: "desc" },
+      orderBy,
     }),
-    prisma.jewelry.count(),
+    prisma.jewelry.count({ where }),
   ]);
 
   return {

@@ -11,6 +11,17 @@ export type {
   JewelryFormValues,
 } from "./model/types";
 export {
+  DEFAULT_SORT,
+  JEWELRY_TYPE_OPTIONS,
+  SORT_OPTIONS,
+  SORT_VALUES,
+  parseSortParam,
+  parseTypeParam,
+  type JewelryType,
+  type SortValue,
+} from "./lib/catalogParams";
+export {
+  CatalogFilters,
   JewelryList,
   JewelryDetail,
   JewelryForm,

@@ -2,7 +2,10 @@
 
 import { redirect } from "next/navigation";
 
-import { recalculateCartTotal } from "~/entities/cart/index.server";
+import {
+  getCartIdsWithJewelry,
+  recalculateCartTotal,
+} from "~/entities/cart/index.server";
 import { Prisma, prisma } from "~/shared/db";
 import { isAdmin } from "~/shared/lib/auth";
 import { getCurrentSession } from "~/shared/lib/session";
@@ -29,11 +32,7 @@ export async function deleteJewelryAction(
 
   try {
     await prisma.$transaction(async (tx) => {
-      const cartItems = await tx.cartItem.findMany({
-        where: { jewelryId: id },
-        select: { cartId: true },
-      });
-      const cartIds = [...new Set(cartItems.map((item) => item.cartId))];
+      const cartIds = await getCartIdsWithJewelry(id, tx);
 
       await tx.jewelry.delete({ where: { id } });
 
