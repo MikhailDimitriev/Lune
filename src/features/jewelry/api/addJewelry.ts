@@ -8,9 +8,11 @@ import { join } from "path";
 import { randomUUID } from "node:crypto";
 import { ActionResult } from "~/shared/lib/types";
 import { isAdmin } from "~/shared/lib/auth";
-import { VALID_JEWELRY_TYPES } from "../lib/constants";
-
-const VALID_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
+import {
+  VALID_IMAGE_EXTENSIONS,
+  VALID_JEWELRY_TYPES,
+  VALIDATION_ERRORS,
+} from "../lib/constants";
 
 export type AddJewelryResult = ActionResult & {
   data?: { jewelryId: number };
@@ -57,7 +59,7 @@ export async function addJewelryAction(
   const extension = VALID_IMAGE_EXTENSIONS.find((ext) => fileName.endsWith(ext));
 
   if (!extension || !image.type.startsWith("image/")) {
-    return { success: false, error: "Only images can be uploaded" };
+    return { success: false, error: VALIDATION_ERRORS.invalidImage };
   }
 
   const bytes = await image.arrayBuffer();

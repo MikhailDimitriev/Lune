@@ -1,5 +1,7 @@
 export const VALID_JEWELRY_TYPES = ["necklace", "earring", "ring", "bracelet"] as const;
 
+export const VALID_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp"] as const;
+
 export const JEWELRY_TYPE_LABELS: Record<string, string> = {
   necklace: "Necklace",
   earring: "Earring",

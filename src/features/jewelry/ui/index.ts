@@ -2,6 +2,7 @@ export { JewelryCard } from "./JewelryCard";
 export { JewelryList } from "./JewelryList";
 export { JewelryDetail } from "./JewelryDetail";
 export { JewelryImage } from "./JewelryImage";
+export { JewelryImagePreview } from "./JewelryImagePreview";
 export { JewelryInfo } from "./JewelryInfo";
 export { JewelryNotFound } from "./JewelryNotFound";
 export { JewelryActions } from "./JewelryActions";

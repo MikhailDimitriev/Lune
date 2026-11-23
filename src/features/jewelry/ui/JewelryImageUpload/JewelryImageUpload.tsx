@@ -2,15 +2,22 @@
 
 import { useRef } from "react";
 
+import { FormError } from "../FormError";
+import { JewelryImagePreview } from "~/features/jewelry";
+
 interface JewelryImageUploadProps {
-  selectedFileName: string;
-  onFileChange: (fileName: string) => void;
+  selectedFile: File | null;
+  previewUrl: string | null;
+  imageError: string | null;
+  onFileChange: (file: File | null) => boolean;
   onRemove: () => void;
   isPending: boolean;
 }
 
 export function JewelryImageUpload({
-  selectedFileName,
+  selectedFile,
+  previewUrl,
+  imageError,
   onFileChange,
   onRemove,
   isPending,
@@ -28,7 +35,7 @@ export function JewelryImageUpload({
     <div className="space-y-2">
       <label className="block text-sm font-medium">Image</label>
       <div
-        className="flex flex-col justify-center w-1/3 aspect-square border-2 border-dashed border-gray-300 rounded-lg p-6 text-center bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors cursor-pointer"
+        className={`flex flex-col justify-center w-1/3 aspect-square border-2 border-dashed border-gray-300 rounded-lg text-center bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors cursor-pointer ${previewUrl ? "p-1" : "p-6"}`}
         onClick={() => {
           if (!isPending) {
             fileInputRef.current?.click();
@@ -44,13 +51,24 @@ export function JewelryImageUpload({
           ref={fileInputRef}
           className="hidden"
           onChange={(event) => {
-            const file = event.target.files?.[0];
-            onFileChange(file ? file.name : "");
+            const file = event.target.files?.[0] ?? null;
+            const accepted = onFileChange(file);
+
+            if (!accepted && event.target) {
+              event.target.value = "";
+            }
           }}
         />
-        {selectedFileName ? (
-          <div className="w-full flex flex-col items-center justify-center gap-2">
-            <p className="text-sm text-gray-900 font-medium">{selectedFileName}</p>
+        {previewUrl ? (
+          <div className="w-full flex flex-col h-full items-center justify-center">
+            <JewelryImagePreview
+              src={previewUrl}
+              alt="Selected jewelry preview"
+              className="h-3/4 min-h-0"
+            />
+            <p className="w-full text-sm text-gray-900 font-medium truncate">
+              {selectedFile?.name}
+            </p>
             <button
               type="button"
               onClick={(event) => {
@@ -67,6 +85,7 @@ export function JewelryImageUpload({
           <p className="text-sm text-gray-500">Click to upload image</p>
         )}
       </div>
+      <FormError error={imageError} />
     </div>
   );
 }

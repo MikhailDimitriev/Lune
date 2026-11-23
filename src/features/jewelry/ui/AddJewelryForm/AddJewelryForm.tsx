@@ -12,7 +12,9 @@ import { FormError } from "../FormError";
 export function AddJewelryForm() {
   const {
     formAction,
-    selectedFileName,
+    selectedFile,
+    previewUrl,
+    imageError,
     handleFileChange,
     handleRemoveFile,
     isPending,
@@ -42,7 +44,9 @@ export function AddJewelryForm() {
         disabled={isPending}
       />
       <JewelryImageUpload
-        selectedFileName={selectedFileName}
+        selectedFile={selectedFile}
+        previewUrl={previewUrl}
+        imageError={imageError}
         onFileChange={handleFileChange}
         onRemove={handleRemoveFile}
         isPending={isPending}

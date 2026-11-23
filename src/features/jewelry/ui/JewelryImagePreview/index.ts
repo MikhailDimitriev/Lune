@@ -1,0 +1,1 @@
+export { JewelryImagePreview } from "./JewelryImagePreview";
