@@ -14,4 +14,5 @@ export const VALIDATION_ERRORS = {
   invalidPrice: "Price must be a positive number",
   invalidType: "Invalid jewelry type",
   invalidImage: "Only images can be uploaded",
+  notFound: "Jewelry not found",
 } as const;

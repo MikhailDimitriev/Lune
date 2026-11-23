@@ -1,36 +1,31 @@
 "use client";
 
-import { useRef } from "react";
+import type { RefObject } from "react";
 
 import { FormError } from "../FormError";
 import { JewelryImagePreview } from "~/features/jewelry";
 
 interface JewelryImageUploadProps {
+  fileInputRef: RefObject<HTMLInputElement | null>;
   selectedFile: File | null;
   previewUrl: string | null;
   imageError: string | null;
   onFileChange: (file: File | null) => boolean;
   onRemove: () => void;
   isPending: boolean;
+  requireImage: boolean;
 }
 
 export function JewelryImageUpload({
+  fileInputRef,
   selectedFile,
   previewUrl,
   imageError,
   onFileChange,
   onRemove,
   isPending,
+  requireImage,
 }: JewelryImageUploadProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleRemoveFile = () => {
-    onRemove();
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium">Image</label>
@@ -46,7 +41,7 @@ export function JewelryImageUpload({
           type="file"
           name="image"
           accept="image/*"
-          required
+          required={requireImage}
           disabled={isPending}
           ref={fileInputRef}
           className="hidden"
@@ -63,23 +58,25 @@ export function JewelryImageUpload({
           <div className="w-full flex flex-col h-full items-center justify-center">
             <JewelryImagePreview
               src={previewUrl}
-              alt="Selected jewelry preview"
+              alt={selectedFile ? "Selected jewelry preview" : "Current jewelry image"}
               className="h-3/4 min-h-0"
             />
             <p className="w-full text-sm text-gray-900 font-medium truncate">
-              {selectedFile?.name}
+              {selectedFile?.name ?? "Current image"}
             </p>
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
-                handleRemoveFile();
-              }}
-              disabled={isPending}
-              className="text-md text-red-500 hover:text-red-700 underline"
-            >
-              Remove
-            </button>
+            {selectedFile && (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onRemove();
+                }}
+                disabled={isPending}
+                className="text-md text-red-500 hover:text-red-700 underline"
+              >
+                Remove
+              </button>
+            )}
           </div>
         ) : (
           <p className="text-sm text-gray-500">Click to upload image</p>

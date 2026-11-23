@@ -8,3 +8,8 @@ export { JewelryNotFound } from "./JewelryNotFound";
 export { JewelryActions } from "./JewelryActions";
 export { JewelryDescription } from "./JewelryDescription";
 export { EditLink } from "./EditLink";
+export { JewelryForm } from "./JewelryForm";
+export { AddJewelryForm } from "./AddJewelryForm";
+export { EditJewelryForm } from "./EditJewelryForm";
+export { JewelryImageUpload } from "./JewelryImageUpload";
+export { JewelryTypeSelect } from "./JewelryTypeSelect";

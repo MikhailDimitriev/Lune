@@ -1,26 +1,52 @@
-import {BackButton} from "~/shared/ui/back-button";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { EditJewelryPage } from "~/_pages/admin/edit-jewelry";
+import { getJewelryById } from "~/features/jewelry/index.server";
+import { parsePositiveInt } from "~/shared/lib/params";
 
 interface EditJewelryPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function EditJewelryPage({
+function getValidJewelryId(id: string): number {
+  const jewelryId = parsePositiveInt(id);
+
+  if (jewelryId === null) {
+    notFound();
+  }
+
+  return jewelryId;
+}
+
+export async function generateMetadata({
+  params,
+}: EditJewelryPageProps): Promise<Metadata> {
+  const jewelryId = getValidJewelryId((await params).id);
+  const jewelry = await getJewelryById(jewelryId);
+
+  if (!jewelry) {
+    return {
+      title: "Jewelry not found — Lune",
+      description: "The requested jewelry item could not be found.",
+    };
+  }
+
+  return {
+    title: `Edit ${jewelry.name} — Lune`,
+    description: `Edit ${jewelry.name} (${jewelry.type}).`,
+  };
+}
+
+export default async function EditJewelryRoute({
   params,
 }: EditJewelryPageProps) {
-  const { id } = await params;
+  const jewelryId = getValidJewelryId((await params).id);
+  const jewelry = await getJewelryById(jewelryId);
 
-  return (
-    <main className="bg-white px-4 py-8">
-      <BackButton href={"catalog"} />
+  if (!jewelry) {
+    notFound();
+  }
 
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-bold text-dark mb-6">
-          Edit Jewelry #{id}
-        </h1>
-        <p className="text-gray-500">
-          Edit page for jewelry <span className="font-medium">#{id}</span>.
-        </p>
-      </div>
-    </main>
-  );
+  return <EditJewelryPage jewelry={jewelry} />;
 }

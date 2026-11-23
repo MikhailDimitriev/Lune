@@ -2,19 +2,40 @@
 
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 
-import { addJewelryAction, type AddJewelryResult } from "../api/addJewelry";
 import { VALIDATION_ERRORS } from "../lib/constants";
 import { isValidImageFile } from "../lib/validation";
+import type {
+  JewelryFormAction,
+  JewelryFormInitialValues,
+  JewelryFormResult,
+  JewelryFormValues,
+} from "../model/types";
 
-export function useJewelryForm() {
-  const [state, formAction, isPending] = useActionState<
-    AddJewelryResult,
+interface UseJewelryFormOptions {
+  action: JewelryFormAction;
+  initialValues?: JewelryFormInitialValues;
+}
+
+const INITIAL_STATE: JewelryFormResult = { success: true };
+
+export function useJewelryForm({ action, initialValues }: UseJewelryFormOptions) {
+  const [state, baseFormAction, isPending] = useActionState<
+    JewelryFormResult,
     FormData
-  >(addJewelryAction, { success: false, error: "" });
+  >(action, INITIAL_STATE);
 
+  const [values, setValues] = useState<JewelryFormValues>({
+    name: initialValues?.name ?? "",
+    price: initialValues ? String(initialValues.price) : "",
+    type: initialValues?.type ?? "",
+  });
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(
+    initialValues?.image ?? null,
+  );
   const [imageError, setImageError] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const previewUrlRef = useRef<string | null>(null);
 
   const releasePreviewUrl = useCallback(() => {
@@ -26,10 +47,26 @@ export function useJewelryForm() {
 
   useEffect(() => releasePreviewUrl, [releasePreviewUrl]);
 
+  const resetFileSelection = useCallback(() => {
+    releasePreviewUrl();
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+
+    setSelectedFile(null);
+    setPreviewUrl(initialValues?.image ?? null);
+    setImageError(null);
+  }, [initialValues?.image, releasePreviewUrl]);
+
+  const handleValueChange = (field: keyof JewelryFormValues, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+  };
+
   const handleFileChange = (file: File | null): boolean => {
     releasePreviewUrl();
     setSelectedFile(null);
-    setPreviewUrl(null);
+    setPreviewUrl(initialValues?.image ?? null);
 
     if (!file) {
       setImageError(null);
@@ -51,14 +88,22 @@ export function useJewelryForm() {
   };
 
   const handleRemoveFile = () => {
-    releasePreviewUrl();
-    setSelectedFile(null);
-    setPreviewUrl(null);
-    setImageError(null);
+    resetFileSelection();
   };
 
+  const formAction = useCallback(
+    (formData: FormData) => {
+      resetFileSelection();
+      return baseFormAction(formData);
+    },
+    [baseFormAction, resetFileSelection],
+  );
+
   return {
+    values,
+    handleValueChange,
     formAction,
+    fileInputRef,
     selectedFile,
     previewUrl,
     imageError,

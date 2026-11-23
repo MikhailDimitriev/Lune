@@ -1,7 +1,19 @@
 export { useJewelryForm } from "./hooks/useJewelryForm";
 export { addJewelryAction, type AddJewelryResult } from "./api/addJewelry";
-export { JewelryImageUpload } from "./ui/JewelryImageUpload";
-export { JewelryImagePreview } from "./ui/JewelryImagePreview";
-export { JewelryTypeSelect } from "./ui/JewelryTypeSelect";
-export { JewelryList, JewelryDetail } from "./ui";
-export { AddJewelryForm } from "./ui/AddJewelryForm";
+export { editJewelryAction, type EditJewelryResult } from "./api/editJewelry";
+export type {
+  JewelryFormAction,
+  JewelryFormInitialValues,
+  JewelryFormResult,
+  JewelryFormValues,
+} from "./model/types";
+export {
+  JewelryList,
+  JewelryDetail,
+  JewelryForm,
+  AddJewelryForm,
+  EditJewelryForm,
+  JewelryImageUpload,
+  JewelryImagePreview,
+  JewelryTypeSelect,
+} from "./ui";

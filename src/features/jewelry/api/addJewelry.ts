@@ -1,27 +1,25 @@
 "use server";
 
-import { getCurrentSession } from "~/shared/lib/session";
-import { prisma } from "~/shared/db";
 import { redirect } from "next/navigation";
-import { writeFile, mkdir, unlink } from "fs/promises";
-import { join } from "path";
-import { randomUUID } from "node:crypto";
-import { ActionResult } from "~/shared/lib/types";
-import { isAdmin } from "~/shared/lib/auth";
-import {
-  VALID_IMAGE_EXTENSIONS,
-  VALID_JEWELRY_TYPES,
-  VALIDATION_ERRORS,
-} from "../lib/constants";
 
-export type AddJewelryResult = ActionResult & {
-  data?: { jewelryId: number };
-};
+import { prisma } from "~/shared/db";
+import { isAdmin } from "~/shared/lib/auth";
+import { getCurrentSession } from "~/shared/lib/session";
+
+import { VALIDATION_ERRORS } from "../lib/constants";
+import {
+  deleteJewelryImage,
+  saveJewelryImage,
+} from "../lib/jewelryImageStorage";
+import { hasUploadedImage, validateJewelryFields } from "../lib/validation";
+import type { JewelryFormResult } from "../model/types";
+
+export type AddJewelryResult = JewelryFormResult;
 
 export async function addJewelryAction(
-  _prevState: AddJewelryResult,
+  _prevState: JewelryFormResult,
   formData: FormData,
-): Promise<AddJewelryResult> {
+): Promise<JewelryFormResult> {
   const session = await getCurrentSession();
 
   if (!session?.user) {
@@ -32,59 +30,33 @@ export async function addJewelryAction(
     redirect("/");
   }
 
-  const name = formData.get("name") as string | undefined;
-  const priceStr = formData.get("price") as string | undefined;
-  const type = formData.get("type") as string | undefined;
+  const fields = validateJewelryFields(formData);
+
+  if (!fields.success) {
+    return { success: false, error: fields.error };
+  }
+
   const imageValue = formData.get("image");
 
-  if (!name || !priceStr || !type || !imageValue) {
-    return { success: false, error: "All fields are required" };
+  if (!hasUploadedImage(imageValue)) {
+    return { success: false, error: VALIDATION_ERRORS.required };
   }
 
-  const price = Number(priceStr);
-  if (!Number.isFinite(price) || price <= 0) {
-    return { success: false, error: "Price must be a positive number" };
+  const savedImage = await saveJewelryImage(imageValue);
+
+  if (!savedImage.success) {
+    return { success: false, error: savedImage.error };
   }
-
-  if (!VALID_JEWELRY_TYPES.includes(type as (typeof VALID_JEWELRY_TYPES)[number])) {
-    return { success: false, error: "Invalid jewelry type" };
-  }
-
-  if (!(imageValue instanceof File)) {
-    return { success: false, error: "Only images can be uploaded" };
-  }
-
-  const image = imageValue;
-  const fileName = image.name.toLowerCase();
-  const extension = VALID_IMAGE_EXTENSIONS.find((ext) => fileName.endsWith(ext));
-
-  if (!extension || !image.type.startsWith("image/")) {
-    return { success: false, error: VALIDATION_ERRORS.invalidImage };
-  }
-
-  const bytes = await image.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-
-  const uploadDir = join(process.cwd(), "public", "jewelry");
-  await mkdir(uploadDir, { recursive: true });
-
-  const uniqueName = `${randomUUID()}${extension}`;
-  const filePath = join(uploadDir, uniqueName);
-  await writeFile(filePath, buffer);
-
-  const imageUrl = `/jewelry/${uniqueName}`;
 
   try {
     await prisma.jewelry.create({
       data: {
-        name,
-        price,
-        type,
-        image: imageUrl,
+        ...fields.values,
+        image: savedImage.url,
       },
     });
   } catch (error) {
-    await unlink(filePath).catch(() => undefined);
+    await deleteJewelryImage(savedImage.url);
     throw error;
   }
 
