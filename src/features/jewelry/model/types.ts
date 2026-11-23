@@ -20,3 +20,10 @@ export type JewelryFormAction = (
   prevState: JewelryFormResult,
   formData: FormData,
 ) => Promise<JewelryFormResult>;
+
+export type DeleteJewelryResult = ActionResult;
+
+export type DeleteJewelryAction = (
+  prevState: DeleteJewelryResult,
+  formData: FormData,
+) => Promise<DeleteJewelryResult>;
