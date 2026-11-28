@@ -10,8 +10,8 @@ export default function EditJewelryPage({ jewelry }: EditJewelryPageProps) {
   const { name, price, type, image } = mapPrismaJewelryToItem(jewelry);
 
   return (
-    <main className="bg-dark py-6">
-      <div className="w-full max-w-2xl mx-auto px-4">
+    <main className="bg-dark py-6 inline-padding">
+      <div className="w-full max-w-2xl mx-auto">
         <h1 className="font-display text-3xl text-white mb-6">Edit Jewelry</h1>
 
         <EditJewelryForm

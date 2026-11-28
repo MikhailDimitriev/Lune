@@ -5,6 +5,8 @@ export const NAVIGATIONS_LINKS = [
   { to: "/contacts", label: "Contact" },
 ];
 
+export type NavLink = (typeof NAVIGATIONS_LINKS)[number];
+
 export const STATIC_LINKS = [
   { to: "/about", label: "About us" },
   { to: "/craftsmanship", label: "Craftsmanship" },

@@ -26,7 +26,7 @@ export function JewelryDetail({
 
   return (
     <main className="flex flex-col text-dark custom-bg-gold">
-      <section className="flex-1 inline-padding pt-16 pb-24">
+      <section className="flex-1 inline-padding pt-8 pb-12 lg:pt-16 lg:pb-24">
         <BackButton href={"catalog"} />
 
         <div className="relative mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">

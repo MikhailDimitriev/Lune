@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "~/widgets/header";
 import { Footer } from "~/widgets/footer";
+import { Notifications } from "~/shared/ui/notifications";
 import "./globals.css";
+import React from "react";
 
 export const metadata: Metadata = {
   title: "Lune — Fine Jewelry",
@@ -36,6 +38,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <Notifications />
       </body>
     </html>
   );

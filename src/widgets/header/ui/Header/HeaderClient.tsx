@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { signOut } from "next-auth/react";
-
 import { Logo } from "~/shared/ui/Logo";
-import { CartIcon } from "~/entities/cart";
 import { useHeaderState } from "~/widgets/header/model/hooks/useHeaderState";
+import { navLinks } from "~/widgets/header/model/navLinks";
+import { AuthControls } from "~/widgets/header/ui/AuthControls";
+import { MobileMenu } from "~/widgets/header/ui/MobileMenu";
 import NavigationsLinksList from "~/widgets/header/ui/NavigationsLinksList/NavigationsLinksList";
 
 export interface HeaderClientProps {
@@ -16,17 +15,9 @@ export interface HeaderClientProps {
 export function HeaderClient({ isAuth, count }: HeaderClientProps) {
   const solid = useHeaderState();
 
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-    } catch (error) {
-      console.error("Sign out failed", error);
-    }
-  };
-
   return (
     <header
-      className={`inline-padding sticky top-0 z-50 mx-auto flex h-16 items-center justify-between gap-4 border-b text-white transition-colors duration-300 lg:h-20 ${
+      className={`inline-padding sticky top-0 z-50 mx-auto flex h-16 items-center justify-between gap-4 border-b text-white transition-colors duration-300 lg:h-20 relative ${
         solid
           ? "border-gold/25 bg-dark backdrop-blur"
           : "border-transparent bg-transparent"
@@ -34,31 +25,11 @@ export function HeaderClient({ isAuth, count }: HeaderClientProps) {
     >
       <Logo style="light" />
 
+      <MobileMenu links={navLinks} isAuth={isAuth} count={count} />
+
       <NavigationsLinksList />
 
-      <div className="flex items-center gap-12">
-        {isAuth ? (
-          <>
-            <CartIcon count={count} />
-            <button
-              onClick={handleSignOut}
-              className="text-[12px] font-medium tracking-[0.2em] uppercase lg:gap-20 lg:text-[13px] hover:text-gold transition-colors"
-            >
-              Sign Out
-            </button>
-          </>
-        ) : (
-          <>
-            <div className="w-12 lg:w-14" />
-            <Link
-              href="/login"
-              className="text-[12px] font-medium tracking-[0.2em] uppercase lg:gap-20 lg:text-[13px] hover:text-gold transition-colors"
-            >
-              Sign In
-            </Link>
-          </>
-        )}
-      </div>
+      <AuthControls isAuth={isAuth} count={count} />
     </header>
   );
 }

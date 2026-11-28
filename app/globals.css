@@ -27,7 +27,7 @@ h2 {
 }
 
 .inline-padding {
-  @apply px-8 sm:px-16 lg:px-24
+  @apply px-6 sm:px-12 lg:px-16
 }
 
 .custom-bg-gold {

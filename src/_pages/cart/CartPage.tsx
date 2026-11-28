@@ -34,7 +34,7 @@ export default async function CartPage() {
   }
 
   return (
-    <main className="bg-white px-4 py-8 custom-bg-gold">
+    <main className="bg-white inline-padding py-8 custom-bg-gold">
       <div className="max-w-7xl mx-auto">
         <h1 className="font-bold text-dark mb-8 text-center text-[48px]!">
           Your Cart

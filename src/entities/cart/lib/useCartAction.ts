@@ -2,11 +2,25 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+import { notifier as defaultNotifier } from "~/shared/lib/notifications/sonner";
+import type { Notifier } from "~/shared/lib/notifications/types";
 import type { ActionResult } from "~/shared/lib/types";
 
 type CartAction = (jewelryId: number) => Promise<ActionResult>;
 
-export function useCartAction(action: CartAction) {
+interface UseCartActionOptions {
+  successMessage?: string;
+  notifier?: Notifier;
+}
+
+export function useCartAction(
+  action: CartAction,
+  {
+    successMessage,
+    notifier = defaultNotifier,
+  }: UseCartActionOptions = {},
+) {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
 
@@ -15,12 +29,14 @@ export function useCartAction(action: CartAction) {
     try {
       const result = await action(jewelryId);
       if (!result.success) {
-        console.error(result.error);
+        notifier.error(result.error);
         return;
       }
+
+      notifier.success(successMessage ?? "Done");
       router.refresh();
-    } catch (error) {
-      console.error("Cart action failed", error);
+    } catch {
+      notifier.error("Something went wrong");
     } finally {
       setIsPending(false);
     }

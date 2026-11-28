@@ -12,8 +12,12 @@ interface DeleteJewelryFormProps {
 
 const INITIAL_STATE = { success: true } as const;
 
-export function DeleteJewelryForm({ action, name }: DeleteJewelryFormProps) {
+export function DeleteJewelryForm({
+  action,
+  name,
+}: DeleteJewelryFormProps) {
   const [state, formAction, isPending] = useActionState(action, INITIAL_STATE);
+  const error = state.success ? undefined : state.error;
 
   return (
     <form
@@ -25,7 +29,7 @@ export function DeleteJewelryForm({ action, name }: DeleteJewelryFormProps) {
       }}
       className="mt-6 space-y-2 border-t border-white/10 pt-6"
     >
-      <FormError error={state.success ? undefined : state.error} />
+      <FormError error={error} />
       <button
         type="submit"
         disabled={isPending}

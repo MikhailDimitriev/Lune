@@ -18,7 +18,10 @@ interface UseJewelryFormOptions {
 
 const INITIAL_STATE: JewelryFormResult = { success: true };
 
-export function useJewelryForm({ action, initialValues }: UseJewelryFormOptions) {
+export function useJewelryForm({
+  action,
+  initialValues,
+}: UseJewelryFormOptions) {
   const [state, baseFormAction, isPending] = useActionState<
     JewelryFormResult,
     FormData
@@ -34,6 +37,8 @@ export function useJewelryForm({ action, initialValues }: UseJewelryFormOptions)
     initialValues?.image ?? null,
   );
   const [imageError, setImageError] = useState<string | null>(null);
+
+  const error = state.success ? undefined : state.error;
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewUrlRef = useRef<string | null>(null);
@@ -110,6 +115,6 @@ export function useJewelryForm({ action, initialValues }: UseJewelryFormOptions)
     handleFileChange,
     handleRemoveFile,
     isPending,
-    error: state.success ? undefined : state.error,
+    error,
   };
 }

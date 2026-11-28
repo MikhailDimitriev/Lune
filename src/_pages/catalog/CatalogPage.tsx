@@ -49,9 +49,9 @@ export default async function CatalogPage({
     : [];
 
   return (
-    <main className="bg-white px-4 py-8 custom-bg-gold">
+    <main className="inline-padding bg-white custom-bg-gold">
       <div className="max-w-7xl mx-auto">
-        <h1 className="font-bold text-dark mb-8 text-center text-[64px]!">
+        <h1 className="font-bold text-dark p-2 lg:p-8 text-center text-[64px]!">
           Jewelry Collection
         </h1>
 

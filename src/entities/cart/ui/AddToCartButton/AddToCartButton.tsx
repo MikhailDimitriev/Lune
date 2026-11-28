@@ -13,7 +13,9 @@ export function AddToCartButton({
   jewelryId,
   isLoggedIn,
 }: AddToCartButtonProps) {
-  const { execute, isPending } = useCartAction(addToCartAction);
+  const { execute, isPending } = useCartAction(addToCartAction, {
+    successMessage: "Added to cart",
+  });
 
   if (!isLoggedIn) {
     return null;

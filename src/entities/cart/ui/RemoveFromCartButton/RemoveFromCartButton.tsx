@@ -13,7 +13,9 @@ export function RemoveFromCartButton({
   jewelryId,
   isLoggedIn,
 }: RemoveFromCartButtonProps) {
-  const { execute, isPending } = useCartAction(removeFromCartAction);
+  const { execute, isPending } = useCartAction(removeFromCartAction, {
+    successMessage: "Removed from cart",
+  });
 
   if (!isLoggedIn) {
     return null;
