@@ -64,3 +64,17 @@ export function parseTypeParam(
   const raw = firstValue(value);
   return VALID_JEWELRY_TYPES.find((type) => type === raw);
 }
+
+export const MAX_QUERY_LENGTH = 100;
+
+export function parseQueryParam(
+  value: string | string[] | undefined,
+): string | undefined {
+  const raw = firstValue(value)?.trim();
+
+  if (!raw) {
+    return undefined;
+  }
+
+  return raw.slice(0, MAX_QUERY_LENGTH);
+}

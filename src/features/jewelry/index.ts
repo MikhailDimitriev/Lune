@@ -13,15 +13,17 @@ export type {
 export {
   DEFAULT_SORT,
   JEWELRY_TYPE_OPTIONS,
+  MAX_QUERY_LENGTH,
   SORT_OPTIONS,
   SORT_VALUES,
+  parseQueryParam,
   parseSortParam,
   parseTypeParam,
   type JewelryType,
   type SortValue,
 } from "./lib/catalogParams";
 export {
-  CatalogFilters,
+  CatalogControls,
   JewelryList,
   JewelryDetail,
   JewelryForm,

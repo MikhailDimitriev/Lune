@@ -9,7 +9,12 @@ export const metadata: Metadata = {
 export default function CatalogPageRoute({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{
+    page?: string | string[];
+    sort?: string | string[];
+    type?: string | string[];
+    query?: string | string[];
+  }>;
 }) {
   return <CatalogPage searchParams={searchParams} />;
 }

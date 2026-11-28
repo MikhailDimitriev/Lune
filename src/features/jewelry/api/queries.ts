@@ -16,16 +16,28 @@ export async function getJewelries({
   limit = 12,
   sort = DEFAULT_SORT,
   type,
+  query,
 }: {
   page?: number;
   limit?: number;
   sort?: SortValue;
   type?: JewelryType;
+  query?: string;
 } = {}) {
   const safePage = normalizePagination(page, 1);
   const safeLimit = normalizePagination(limit, 12);
   const skip = (safePage - 1) * safeLimit;
-  const where = type ? { type } : undefined;
+  const where = {
+    ...(type ? { type } : {}),
+    ...(query
+      ? {
+          name: {
+            contains: query,
+            mode: "insensitive" as const,
+          },
+        }
+      : {}),
+  };
   const orderBy = getSortOrderBy(sort);
 
   const [jewelries, total] = await Promise.all([

@@ -1,4 +1,4 @@
-export { CatalogFilters } from "./CatalogFilters";
+export { CatalogControls } from "./CatalogControls";
 export { JewelryCard } from "./JewelryCard";
 export { JewelryList } from "./JewelryList";
 export { JewelryDetail } from "./JewelryDetail";

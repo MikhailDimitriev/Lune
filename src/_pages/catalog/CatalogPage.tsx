@@ -4,8 +4,10 @@ import { isAdmin } from "~/shared/lib/auth";
 import { parsePageParam } from "~/shared/lib/params";
 import { getJewelries } from "~/features/jewelry/index.server";
 import {
-  CatalogFilters,
+  CatalogControls,
+  DEFAULT_SORT,
   JewelryList,
+  parseQueryParam,
   parseSortParam,
   parseTypeParam,
 } from "~/features/jewelry";
@@ -18,17 +20,23 @@ interface CatalogPageProps {
     page?: string | string[];
     sort?: string | string[];
     type?: string | string[];
+    query?: string | string[];
   }>;
 }
 
 export default async function CatalogPage({
   searchParams,
 }: CatalogPageProps) {
-  const { page: pageParam, sort: sortParam, type: typeParam } =
-    await searchParams;
+  const {
+    page: pageParam,
+    sort: sortParam,
+    type: typeParam,
+    query: queryParam,
+  } = await searchParams;
   const page = parsePageParam(pageParam);
   const sort = parseSortParam(sortParam);
   const type = parseTypeParam(typeParam);
+  const query = parseQueryParam(queryParam);
   const limit = 12;
 
   const session = await getCurrentSession();
@@ -40,6 +48,7 @@ export default async function CatalogPage({
     limit,
     sort,
     type,
+    query,
   });
 
   const mappedJewelries = jewelries.map(mapPrismaJewelryToItem);
@@ -47,6 +56,7 @@ export default async function CatalogPage({
   const addedJewelryIds = session?.user
     ? await getUserCartJewelryIds(session.user.id)
     : [];
+  const hasActiveControls = Boolean(query || type || sort !== DEFAULT_SORT);
 
   return (
     <main className="inline-padding bg-white custom-bg-gold">
@@ -64,19 +74,32 @@ export default async function CatalogPage({
           </Link>
         )}
 
-        <CatalogFilters sort={sort} type={type} />
+        <CatalogControls sort={sort} type={type} query={query} />
 
-        <JewelryList
-          jewelries={mappedJewelries}
-          isLoggedIn={isLoggedIn}
-          isAdmin={admin}
-          addedJewelryIds={addedJewelryIds}
-        />
+        {mappedJewelries.length > 0 ? (
+          <>
+            <JewelryList
+              jewelries={mappedJewelries}
+              isLoggedIn={isLoggedIn}
+              isAdmin={admin}
+              addedJewelryIds={addedJewelryIds}
+            />
 
-        <Pagination
-          currentPage={page}
-          totalPages={totalPages}
-        />
+            <Pagination currentPage={page} totalPages={totalPages} />
+          </>
+        ) : (
+          <div className="py-16 text-center">
+            <p className="text-lg text-dark">No jewelry found.</p>
+            {hasActiveControls && (
+              <Link
+                href="/catalog"
+                className="mt-4 inline-block rounded-lg border border-gray-300 px-4 py-2 text-sm text-dark transition hover:bg-gray-50"
+              >
+                Reset all
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );
