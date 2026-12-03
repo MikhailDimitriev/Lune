@@ -1,16 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { auth } from "~/shared/auth";
-import { isAdmin } from "~/shared/lib/auth";
+import { resolveAdminAccess } from "~/shared/lib/adminAccess";
 
 export async function proxy(request: NextRequest) {
   const session = await auth();
+  const access = resolveAdminAccess(session?.user);
 
-  if (!session?.user) {
+  if (access === "login") {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  if (!isAdmin(session.user)) {
+  if (access === "forbidden") {
     return NextResponse.redirect(new URL("/", request.url));
   }
 

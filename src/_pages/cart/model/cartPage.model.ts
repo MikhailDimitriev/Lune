@@ -1,5 +1,8 @@
 import { mapPrismaJewelryToItem, type JewelryItem } from "~/entities/jewelry";
-import { getUserCartWithItems } from "~/entities/cart/index.server";
+import {
+  getUserCartWithItems,
+  sumJewelryPrices,
+} from "~/entities/cart/index.server";
 
 export interface CartPageData {
   jewelries: JewelryItem[];
@@ -23,6 +26,6 @@ export async function getCartPageData(
   return {
     jewelries,
     addedJewelryIds: jewelries.map((jewelry) => jewelry.id),
-    totalPrice: cart.totalPrice.toNumber(),
+    totalPrice: sumJewelryPrices(cart.items).toNumber(),
   };
 }

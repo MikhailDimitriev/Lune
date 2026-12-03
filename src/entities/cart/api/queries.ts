@@ -1,4 +1,4 @@
-import { Prisma, prisma } from "~/shared/db";
+import { prisma } from "~/shared/db";
 
 export async function isJewelryInUserCart(
   jewelryId: number,
@@ -44,16 +44,4 @@ export async function getUserCartJewelryIds(
   });
 
   return items.map((item) => item.jewelryId);
-}
-
-export async function getCartIdsWithJewelry(
-  jewelryId: number,
-  tx: Prisma.TransactionClient | typeof prisma = prisma,
-): Promise<number[]> {
-  const items = await tx.cartItem.findMany({
-    where: { jewelryId },
-    select: { cartId: true },
-  });
-
-  return [...new Set(items.map((item) => item.cartId))];
 }

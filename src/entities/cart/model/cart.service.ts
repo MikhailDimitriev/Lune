@@ -2,7 +2,6 @@ import { Prisma, prisma } from "~/shared/db";
 import type { ActionResult } from "~/shared/lib/types";
 import { CART_ERRORS } from "../lib/constants";
 import { getUserCart } from "../api/getUserCart";
-import { recalculateCartTotal } from "../api/recalculateCartTotal";
 
 const isPrismaError = (error: unknown, code: string) =>
   error instanceof Prisma.PrismaClientKnownRequestError && error.code === code;
@@ -11,6 +10,7 @@ const isValidJewelryId = (jewelryId: number) =>
   Number.isInteger(jewelryId) && jewelryId > 0;
 
 export async function addJewelryToCart(
+  userId: string,
   jewelryId: number,
 ): Promise<ActionResult> {
   if (!isValidJewelryId(jewelryId)) {
@@ -18,7 +18,7 @@ export async function addJewelryToCart(
   }
 
   return prisma.$transaction(async (tx) => {
-    const result = await getUserCart(tx);
+    const result = await getUserCart(userId, tx);
 
     if ("error" in result) {
       return { success: false, error: result.error };
@@ -40,13 +40,12 @@ export async function addJewelryToCart(
       return { success: false, error: CART_ERRORS.failedToAdd };
     }
 
-    await recalculateCartTotal(tx, cart.id);
-
     return { success: true };
   });
 }
 
 export async function removeJewelryFromCart(
+  userId: string,
   jewelryId: number,
 ): Promise<ActionResult> {
   if (!isValidJewelryId(jewelryId)) {
@@ -54,7 +53,7 @@ export async function removeJewelryFromCart(
   }
 
   return prisma.$transaction(async (tx) => {
-    const result = await getUserCart(tx);
+    const result = await getUserCart(userId, tx);
 
     if ("error" in result) {
       return { success: false, error: result.error };
@@ -73,8 +72,6 @@ export async function removeJewelryFromCart(
     await tx.cartItem.delete({
       where: { id: cartItem.id },
     });
-
-    await recalculateCartTotal(tx, cart.id);
 
     return { success: true };
   });

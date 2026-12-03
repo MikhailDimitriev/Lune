@@ -2,10 +2,6 @@
 
 import { redirect } from "next/navigation";
 
-import {
-  getCartIdsWithJewelry,
-  recalculateCartTotal,
-} from "~/entities/cart/index.server";
 import { Prisma, prisma } from "~/shared/db";
 import { isAdmin } from "~/shared/lib/auth";
 import { getCurrentSession } from "~/shared/lib/session";
@@ -66,25 +62,13 @@ export async function editJewelryAction(
     savedImageUrl = savedImage.url;
   }
 
-  const priceChanged = fields.values.price !== jewelry.price.toNumber();
-
   try {
-    await prisma.$transaction(async (tx) => {
-      const cartIds = priceChanged
-        ? await getCartIdsWithJewelry(id, tx)
-        : [];
-
-      await tx.jewelry.update({
-        where: { id },
-        data: {
-          ...fields.values,
-          image,
-        },
-      });
-
-      for (const cartId of cartIds) {
-        await recalculateCartTotal(tx, cartId);
-      }
+    await prisma.jewelry.update({
+      where: { id },
+      data: {
+        ...fields.values,
+        image,
+      },
     });
   } catch (error) {
     if (savedImageUrl) {

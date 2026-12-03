@@ -2,10 +2,6 @@
 
 import { redirect } from "next/navigation";
 
-import {
-  getCartIdsWithJewelry,
-  recalculateCartTotal,
-} from "~/entities/cart/index.server";
 import { Prisma, prisma } from "~/shared/db";
 import { isAdmin } from "~/shared/lib/auth";
 import { getCurrentSession } from "~/shared/lib/session";
@@ -31,15 +27,7 @@ export async function deleteJewelryAction(
   }
 
   try {
-    await prisma.$transaction(async (tx) => {
-      const cartIds = await getCartIdsWithJewelry(id, tx);
-
-      await tx.jewelry.delete({ where: { id } });
-
-      for (const cartId of cartIds) {
-        await recalculateCartTotal(tx, cartId);
-      }
-    });
+    await prisma.jewelry.delete({ where: { id } });
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&

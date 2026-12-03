@@ -16,8 +16,7 @@ model User {
 }
 
 model Cart {
-  id         Int     @id @default(autoincrement())
-  totalPrice Decimal
+  id Int @id @default(autoincrement())
 
   userId String     @unique
   user   User       @relation("UserCart", fields: [userId], references: [id], onDelete: Cascade)

@@ -49,7 +49,6 @@ export async function registerAction(
 
       await tx.cart.create({
         data: {
-          totalPrice: 0,
           userId: user.id,
         },
       });
