@@ -13,7 +13,8 @@ export function JewelryImage({ src, alt }: JewelryImageProps) {
         alt={alt}
         fill
         loading="eager"
-        sizes="(max-width: 768px) 100vw, 25vw"
+        fetchPriority="high"
+        sizes="(max-width: 1024px) 100vw, 50vw"
         className="object-cover hover:scale-105 transition-transform duration-300"
       />
     </div>

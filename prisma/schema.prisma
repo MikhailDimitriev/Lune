@@ -9,7 +9,7 @@ datasource db {
 
 model User {
   id       String   @id @default(cuid())
-  email    String   @unique
+  email    String   @unique @db.Citext
   password String
   role     String   @default("USER")
   cart     Cart?    @relation("UserCart")

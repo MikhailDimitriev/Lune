@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { Input } from "~/shared/ui/input";
 import { Button } from "~/shared/ui/button";
-import { loginAction, type LoginResult } from "~/shared/auth/actions";
+import { loginAction, type LoginResult } from "../api/login";
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState<LoginResult, FormData>(

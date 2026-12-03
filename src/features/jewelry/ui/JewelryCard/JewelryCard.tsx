@@ -32,7 +32,6 @@ export default function JewelryCard({
             src={image}
             alt={name}
             fill
-            loading="eager"
             sizes="(max-width: 768px) 100vw, 25vw"
             className="object-cover"
           />

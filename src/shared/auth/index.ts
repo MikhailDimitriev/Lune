@@ -6,6 +6,7 @@ import Credentials from "next-auth/providers/credentials";
 import type { DefaultSession } from "next-auth";
 
 import { prisma } from "~/shared/db";
+import { normalizeEmail } from "~/shared/lib/email";
 
 declare module "next-auth" {
   interface Session {
@@ -45,7 +46,7 @@ export const authConfig = {
         }
 
         const user = await prisma.user.findUnique({
-          where: { email },
+          where: { email: normalizeEmail(email) },
         });
 
         if (!user || !user.password) {
