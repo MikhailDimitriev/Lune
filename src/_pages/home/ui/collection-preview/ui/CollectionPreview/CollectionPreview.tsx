@@ -1,6 +1,6 @@
 import Link from "next/link";
-import collectionLeft from "~/shared/assets/bg-images/collection-left.png";
-import collectionRight from "~/shared/assets/bg-images/collection-right.png";
+import collectionLeft from "~/shared/assets/bg-images/collection-left.webp";
+import collectionRight from "~/shared/assets/bg-images/collection-right.webp";
 
 export const CollectionPreview = () => {
   return (

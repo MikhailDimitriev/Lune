@@ -1,5 +1,5 @@
 import Link from "next/link";
-import jewelryBox from "~/shared/assets/about/jewelry-box.png";
+import jewelryBox from "~/shared/assets/about/jewelry-box.webp";
 
 export const AboutSection = () => {
   return (

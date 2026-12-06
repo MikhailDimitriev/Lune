@@ -51,7 +51,7 @@ export function useJewelryForm({
 
   const [values, setValues] = useState<JewelryFormValues>({
     name: initialValues?.name ?? "",
-    price: initialValues ? String(initialValues.price) : "",
+    price: initialValues ? initialValues.price.toFixed(2) : "",
     type: initialValues?.type ?? "",
   });
   const [selectedFile, setSelectedFile] = useState<File | null>(null);

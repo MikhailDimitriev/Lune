@@ -29,7 +29,7 @@ export const Footer = () => {
       </div>
 
       <div className="border-t border-white/10 py-6">
-        <p className="mx-auto max-w-7xl px-4 text-center text-[11px] tracking-[0.2em] text-white/40 uppercase sm:px-6 lg:px-8">
+        <p className="mx-auto max-w-7xl px-4 text-center text-[11px] tracking-[0.2em] text-white/50 uppercase sm:px-6 lg:px-8">
           © 2026 Lune Fine Jewelry. All rights reserved.
         </p>
       </div>

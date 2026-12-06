@@ -1,5 +1,5 @@
 import Link from "next/link";
-import heroBg from "~/shared/assets/bg-images/hero-jewelry.png";
+import heroBg from "~/shared/assets/bg-images/hero-jewelry.webp";
 
 export const Hero = () => {
   return (

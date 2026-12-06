@@ -1,7 +1,7 @@
-import braceletsImg from "~/shared/assets/collections/bracelets.png";
-import earringsImg from "~/shared/assets/collections/earrings.png";
-import necklaceImg from "~/shared/assets/collections/necklace.png";
-import ringsImg from "~/shared/assets/collections/rings.png";
+import braceletsImg from "~/shared/assets/collections/bracelets.webp";
+import earringsImg from "~/shared/assets/collections/earrings.webp";
+import necklaceImg from "~/shared/assets/collections/necklace.webp";
+import ringsImg from "~/shared/assets/collections/rings.webp";
 
 export const collectionsList = [
   { name: "Necklaces", type: "necklace", image: necklaceImg.src },
