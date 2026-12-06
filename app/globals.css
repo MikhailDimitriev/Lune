@@ -15,6 +15,11 @@ body {
   color-scheme: light;
 }
 
+main {
+  flex: 1;
+  @apply h-full
+}
+
 h1 {
   @apply text-5xl sm:text-6xl lg:text-8xl font-display font-medium tracking-wide text-balance
 }
