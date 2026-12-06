@@ -39,6 +39,7 @@ export async function createJewelry(
     name: string;
     price: number;
     image: string;
+    imagePublicId: string | null;
     type: string;
   }>,
 ) {
@@ -47,6 +48,7 @@ export async function createJewelry(
       name: overrides?.name ?? "Test Ring",
       price: overrides?.price ?? 100,
       image: overrides?.image ?? "/jewelry/test.png",
+      imagePublicId: overrides?.imagePublicId,
       type: overrides?.type ?? "ring",
     },
   });

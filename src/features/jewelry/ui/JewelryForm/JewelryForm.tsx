@@ -4,15 +4,15 @@ import { BackButton } from "~/shared/ui/back-button";
 import { Button } from "~/shared/ui/button";
 import { Input } from "~/shared/ui/input";
 
-import { useJewelryForm } from "~/features/jewelry";
+import { useJewelryForm } from "../../hooks/useJewelryForm";
 import { JEWELRY_TYPE_LABELS, VALID_JEWELRY_TYPES } from "../../lib/constants";
 import type {
   JewelryFormAction,
   JewelryFormInitialValues,
 } from "../../model/types";
 import { FormError } from "../FormError";
-import { JewelryImageUpload } from "~/features/jewelry";
-import { JewelryTypeSelect } from "~/features/jewelry";
+import { JewelryImageUpload } from "../JewelryImageUpload";
+import { JewelryTypeSelect } from "../JewelryTypeSelect";
 
 interface JewelryFormProps {
   action: JewelryFormAction;
@@ -20,7 +20,6 @@ interface JewelryFormProps {
   submitLabel: string;
   pendingLabel: string;
   backHref?: string;
-  requireImage?: boolean;
 }
 
 export function JewelryForm({
@@ -29,7 +28,6 @@ export function JewelryForm({
   submitLabel,
   pendingLabel,
   backHref = "catalog",
-  requireImage = true,
 }: JewelryFormProps) {
   const {
     values,
@@ -37,13 +35,18 @@ export function JewelryForm({
     formAction,
     fileInputRef,
     selectedFile,
+    uploadedImage,
     previewUrl,
     imageError,
     handleFileChange,
     handleRemoveFile,
     isPending,
+    isUploading,
+    uploadProgress,
     error,
   } = useJewelryForm({ action, initialValues });
+
+  const isBusy = isPending || isUploading;
 
   return (
     <form
@@ -54,13 +57,20 @@ export function JewelryForm({
 
       <FormError error={error} />
 
+      <input type="hidden" name="image" value={uploadedImage?.url ?? ""} />
+      <input
+        type="hidden"
+        name="imagePublicId"
+        value={uploadedImage?.publicId ?? ""}
+      />
+
       <Input
         label="Name"
         name="name"
         type="text"
         placeholder="Jewelry name"
         required
-        disabled={isPending}
+        disabled={isBusy}
         value={values.name}
         onChange={(event) => handleValueChange("name", event.target.value)}
       />
@@ -73,7 +83,7 @@ export function JewelryForm({
         min="0.01"
         step="0.01"
         required
-        disabled={isPending}
+        disabled={isBusy}
         value={values.price}
         onChange={(event) => handleValueChange("price", event.target.value)}
       />
@@ -86,7 +96,9 @@ export function JewelryForm({
         onFileChange={handleFileChange}
         onRemove={handleRemoveFile}
         isPending={isPending}
-        requireImage={requireImage}
+        isUploading={isUploading}
+        uploadProgress={uploadProgress}
+        canRemove={Boolean(uploadedImage) || isUploading}
       />
 
       <JewelryTypeSelect
@@ -97,17 +109,21 @@ export function JewelryForm({
         value={values.type}
         onChange={(value) => handleValueChange("type", value)}
         required
-        disabled={isPending}
+        disabled={isBusy}
       />
 
       <Button
         type="submit"
         variant="primary"
         fullWidth
-        disabled={isPending}
+        disabled={isBusy}
         className="py-3"
       >
-        {isPending ? pendingLabel : submitLabel}
+        {isUploading
+          ? "Uploading image..."
+          : isPending
+            ? pendingLabel
+            : submitLabel}
       </Button>
     </form>
   );

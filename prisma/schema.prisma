@@ -8,11 +8,11 @@ datasource db {
 }
 
 model User {
-  id       String   @id @default(cuid())
-  email    String   @unique @db.Citext
+  id       String @id @default(cuid())
+  email    String @unique @db.Citext
   password String
-  role     String   @default("USER")
-  cart     Cart?    @relation("UserCart")
+  role     String @default("USER")
+  cart     Cart?  @relation("UserCart")
 }
 
 model Cart {
@@ -36,10 +36,11 @@ model CartItem {
 }
 
 model Jewelry {
-  id    Int        @id @default(autoincrement())
-  name  String
-  price Decimal
-  image String
-  type  String
-  items CartItem[]
+  id            Int        @id @default(autoincrement())
+  name          String
+  price         Decimal
+  image         String
+  imagePublicId String?    @unique
+  type          String
+  items         CartItem[]
 }

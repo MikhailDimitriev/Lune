@@ -1,12 +1,13 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const sessionMock = vi.hoisted(() => ({
   getCurrentSession: vi.fn(),
 }));
 
-const storageMock = vi.hoisted(() => ({
-  saveJewelryImage: vi.fn(),
+const cloudinaryMock = vi.hoisted(() => ({
+  verifyJewelryImage: vi.fn(),
   deleteJewelryImage: vi.fn(),
+  isJewelryImagePublicId: vi.fn(),
 }));
 
 const navigationMock = vi.hoisted(() => ({
@@ -23,7 +24,7 @@ vi.mock("~/shared/lib/session", () => ({
   getCurrentSession: sessionMock.getCurrentSession,
 }));
 
-vi.mock("../lib/jewelryImageStorage", () => storageMock);
+vi.mock("../lib/cloudinaryStorage", () => cloudinaryMock);
 
 vi.mock("next/navigation", () => navigationMock);
 
@@ -37,9 +38,14 @@ import {
 import { VALIDATION_ERRORS } from "../lib/constants";
 import { addJewelryAction } from "./addJewelry";
 import { deleteJewelryAction } from "./deleteJewelry";
+import { deleteUploadedImageAction } from "./deleteUploadedImage";
 import { editJewelryAction } from "./editJewelry";
 
 const adminSession = { user: { id: "admin-1", role: "ADMIN" } };
+
+const IMAGE_URL =
+  "https://res.cloudinary.com/test-cloud/image/upload/v1/lune/dev/jewelry-uuid.webp";
+const IMAGE_PUBLIC_ID = "lune/dev/jewelry-uuid";
 
 function createFormData(
   overrides?: Partial<{
@@ -47,6 +53,8 @@ function createFormData(
     price: string;
     type: string;
     withImage: boolean;
+    image: string;
+    imagePublicId: string;
   }>,
 ): FormData {
   const formData = new FormData();
@@ -55,12 +63,8 @@ function createFormData(
   formData.set("type", overrides?.type ?? "ring");
 
   if (overrides?.withImage ?? true) {
-    formData.set(
-      "image",
-      new File([new Uint8Array([1, 2, 3])], "ring.png", {
-        type: "image/png",
-      }),
-    );
+    formData.set("image", overrides?.image ?? IMAGE_URL);
+    formData.set("imagePublicId", overrides?.imagePublicId ?? IMAGE_PUBLIC_ID);
   }
 
   return formData;
@@ -79,9 +83,17 @@ async function captureRedirect(promise: Promise<unknown>): Promise<string> {
 beforeEach(async () => {
   await resetDatabase();
   sessionMock.getCurrentSession.mockReset();
-  storageMock.saveJewelryImage.mockReset();
-  storageMock.deleteJewelryImage.mockReset();
+  cloudinaryMock.verifyJewelryImage.mockReset();
+  cloudinaryMock.verifyJewelryImage.mockResolvedValue({ success: true });
+  cloudinaryMock.deleteJewelryImage.mockReset();
+  cloudinaryMock.deleteJewelryImage.mockResolvedValue(undefined);
+  cloudinaryMock.isJewelryImagePublicId.mockReset();
+  cloudinaryMock.isJewelryImagePublicId.mockReturnValue(true);
   navigationMock.redirect.mockClear();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe("addJewelryAction", () => {
@@ -135,11 +147,12 @@ describe("addJewelryAction", () => {
       success: false,
       error: VALIDATION_ERRORS.required,
     });
+    expect(cloudinaryMock.verifyJewelryImage).not.toHaveBeenCalled();
   });
 
-  it("returns the storage error when saving the image fails", async () => {
+  it("rejects an image reference that is not ours", async () => {
     sessionMock.getCurrentSession.mockResolvedValue(adminSession);
-    storageMock.saveJewelryImage.mockResolvedValue({
+    cloudinaryMock.verifyJewelryImage.mockResolvedValue({
       success: false,
       error: VALIDATION_ERRORS.invalidImage,
     });
@@ -156,27 +169,63 @@ describe("addJewelryAction", () => {
     expect(await prisma.jewelry.count()).toBe(0);
   });
 
-  it("creates a jewelry item and redirects to the add page", async () => {
+  it("creates a jewelry item and redirects to the catalog", async () => {
     sessionMock.getCurrentSession.mockResolvedValue(adminSession);
-    storageMock.saveJewelryImage.mockResolvedValue({
-      success: true,
-      url: "/jewelry/new.png",
-    });
 
     const digest = await captureRedirect(
       addJewelryAction({ success: true }, createFormData()),
     );
 
-    expect(digest).toContain("/admin/add-jewelry");
+    expect(digest).toContain("/catalog");
+    expect(cloudinaryMock.verifyJewelryImage).toHaveBeenCalledWith(
+      IMAGE_URL,
+      IMAGE_PUBLIC_ID,
+    );
     const created = await prisma.jewelry.findFirst({
       where: { name: "Test Ring" },
     });
     expect(created).toMatchObject({
       name: "Test Ring",
       type: "ring",
-      image: "/jewelry/new.png",
+      image: IMAGE_URL,
+      imagePublicId: IMAGE_PUBLIC_ID,
     });
     expect(created?.price.toNumber()).toBe(100);
+  });
+
+  it("rejects an image public id already used by another item", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+    await createJewelry({
+      image: IMAGE_URL,
+      imagePublicId: IMAGE_PUBLIC_ID,
+    });
+
+    const result = await addJewelryAction(
+      { success: true },
+      createFormData(),
+    );
+
+    expect(result).toEqual({
+      success: false,
+      error: VALIDATION_ERRORS.imageInUse,
+    });
+    expect(await prisma.jewelry.count()).toBe(1);
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
+  });
+
+  it("deletes the uploaded image when the database write fails", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+    vi.spyOn(prisma.jewelry, "create").mockRejectedValueOnce(
+      new Error("db error") as never,
+    );
+
+    await expect(
+      addJewelryAction({ success: true }, createFormData()),
+    ).rejects.toThrow("db error");
+
+    expect(cloudinaryMock.deleteJewelryImage).toHaveBeenCalledWith(
+      IMAGE_PUBLIC_ID,
+    );
   });
 });
 
@@ -239,16 +288,17 @@ describe("editJewelryAction", () => {
       name: "New Necklace",
       type: "necklace",
       image: "/jewelry/old.png",
+      imagePublicId: null,
     });
     expect(updated?.price.toNumber()).toBe(250);
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
   });
 
-  it("replaces the image when a new file is uploaded", async () => {
+  it("replaces the image and deletes the previous asset", async () => {
     sessionMock.getCurrentSession.mockResolvedValue(adminSession);
-    const jewelry = await createJewelry({ image: "/jewelry/old.png" });
-    storageMock.saveJewelryImage.mockResolvedValue({
-      success: true,
-      url: "/jewelry/replacement.png",
+    const jewelry = await createJewelry({
+      image: "https://res.cloudinary.com/test-cloud/image/upload/v1/lune/dev/old.webp",
+      imagePublicId: "lune/dev/old",
     });
 
     await captureRedirect(
@@ -262,16 +312,22 @@ describe("editJewelryAction", () => {
     const updated = await prisma.jewelry.findUnique({
       where: { id: jewelry.id },
     });
-    expect(updated?.image).toBe("/jewelry/replacement.png");
+    expect(updated).toMatchObject({
+      image: IMAGE_URL,
+      imagePublicId: IMAGE_PUBLIC_ID,
+    });
+    expect(cloudinaryMock.deleteJewelryImage).toHaveBeenCalledWith(
+      "lune/dev/old",
+    );
   });
 
-  it("does not change the database when the new image cannot be saved", async () => {
+  it("rejects a new image reference that is not ours", async () => {
     sessionMock.getCurrentSession.mockResolvedValue(adminSession);
     const jewelry = await createJewelry({
       name: "Old Ring",
       image: "/jewelry/old.png",
     });
-    storageMock.saveJewelryImage.mockResolvedValue({
+    cloudinaryMock.verifyJewelryImage.mockResolvedValue({
       success: false,
       error: VALIDATION_ERRORS.invalidImage,
     });
@@ -294,13 +350,73 @@ describe("editJewelryAction", () => {
       image: "/jewelry/old.png",
     });
   });
+
+  it("rejects a new image that another item already uses", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+    await createJewelry({
+      image: IMAGE_URL,
+      imagePublicId: IMAGE_PUBLIC_ID,
+    });
+    const jewelry = await createJewelry({
+      name: "Other Ring",
+      image: "https://res.cloudinary.com/test-cloud/image/upload/v1/lune/dev/old.webp",
+      imagePublicId: "lune/dev/old",
+    });
+
+    const result = await editJewelryAction(
+      jewelry.id,
+      { success: true },
+      createFormData({ name: "Other Ring" }),
+    );
+
+    expect(result).toEqual({
+      success: false,
+      error: VALIDATION_ERRORS.imageInUse,
+    });
+    const unchanged = await prisma.jewelry.findUnique({
+      where: { id: jewelry.id },
+    });
+    expect(unchanged).toMatchObject({
+      name: "Other Ring",
+      imagePublicId: "lune/dev/old",
+    });
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
+  });
+
+  it("deletes the new image when the database update fails", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+    const jewelry = await createJewelry({
+      image: "https://res.cloudinary.com/test-cloud/image/upload/v1/lune/dev/old.webp",
+      imagePublicId: "lune/dev/old",
+    });
+    vi.spyOn(prisma.jewelry, "update").mockRejectedValueOnce(
+      new Error("db error") as never,
+    );
+
+    await expect(
+      editJewelryAction(
+        jewelry.id,
+        { success: true },
+        createFormData({ withImage: true }),
+      ),
+    ).rejects.toThrow("db error");
+
+    expect(cloudinaryMock.deleteJewelryImage).toHaveBeenCalledWith(
+      IMAGE_PUBLIC_ID,
+    );
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalledWith(
+      "lune/dev/old",
+    );
+  });
 });
 
 describe("deleteJewelryAction", () => {
-  it("deletes the jewelry and its cart items", async () => {
+  it("deletes the jewelry, its cart items and its Cloudinary asset", async () => {
     sessionMock.getCurrentSession.mockResolvedValue(adminSession);
     const { cart } = await createUserWithCart();
-    const jewelry = await createJewelry();
+    const jewelry = await createJewelry({
+      imagePublicId: "lune/dev/old",
+    });
 
     await prisma.cartItem.create({
       data: { cartId: cart.id, jewelryId: jewelry.id },
@@ -315,6 +431,9 @@ describe("deleteJewelryAction", () => {
     expect(
       await prisma.cartItem.count({ where: { jewelryId: jewelry.id } }),
     ).toBe(0);
+    expect(cloudinaryMock.deleteJewelryImage).toHaveBeenCalledWith(
+      "lune/dev/old",
+    );
   });
 
   it("returns an error when the jewelry does not exist", async () => {
@@ -340,5 +459,61 @@ describe("deleteJewelryAction", () => {
     expect(
       await prisma.jewelry.findUnique({ where: { id: jewelry.id } }),
     ).not.toBeNull();
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
+  });
+});
+
+describe("deleteUploadedImageAction", () => {
+  it("does not allow non-admin users to delete uploads", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue({
+      user: { id: "user-1", role: "USER" },
+    });
+
+    const digest = await captureRedirect(
+      deleteUploadedImageAction(IMAGE_PUBLIC_ID),
+    );
+
+    expect(digest).toContain("/");
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
+  });
+
+  it("rejects a public id outside the configured folder", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+    cloudinaryMock.isJewelryImagePublicId.mockReturnValue(false);
+
+    const result = await deleteUploadedImageAction("another/folder/asset");
+
+    expect(result).toEqual({
+      success: false,
+      error: VALIDATION_ERRORS.invalidImage,
+    });
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
+  });
+
+  it("does not delete an image that is in use", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+    await createJewelry({
+      image: IMAGE_URL,
+      imagePublicId: IMAGE_PUBLIC_ID,
+    });
+
+    const result = await deleteUploadedImageAction(IMAGE_PUBLIC_ID);
+
+    expect(result).toEqual({
+      success: false,
+      error: VALIDATION_ERRORS.imageInUse,
+    });
+    expect(cloudinaryMock.deleteJewelryImage).not.toHaveBeenCalled();
+  });
+
+  it("deletes an uploaded orphan image", async () => {
+    sessionMock.getCurrentSession.mockResolvedValue(adminSession);
+
+    const result = await deleteUploadedImageAction(IMAGE_PUBLIC_ID);
+
+    expect(result).toEqual({ success: true });
+    expect(cloudinaryMock.deleteJewelryImage).toHaveBeenCalledWith(
+      IMAGE_PUBLIC_ID,
+    );
   });
 });

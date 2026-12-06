@@ -27,3 +27,19 @@ export type DeleteJewelryAction = (
   prevState: DeleteJewelryResult,
   formData: FormData,
 ) => Promise<DeleteJewelryResult>;
+
+export type DeleteUploadedImageResult = ActionResult;
+
+export type UploadSignature = {
+  cloudName: string;
+  apiKey: string;
+  folder: string;
+  publicId: string;
+  timestamp: number;
+  signature: string;
+  allowedFormats: string;
+};
+
+export type CreateUploadSignatureResult =
+  | { success: true; data: UploadSignature }
+  | { success: false; error: string };

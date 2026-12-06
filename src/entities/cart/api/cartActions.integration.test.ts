@@ -13,7 +13,7 @@ import { createJewelry, createUserWithCart, resetDatabase } from "~/test/db";
 
 import { CART_ERRORS } from "../lib/constants";
 import { addToCartAction } from "./addToCart";
-import { removeFromCartAction } from "./removeFromCart";
+import { removeFromCartAction } from "~/entities/cart";
 
 beforeEach(async () => {
   await resetDatabase();

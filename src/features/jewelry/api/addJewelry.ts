@@ -2,16 +2,13 @@
 
 import { redirect } from "next/navigation";
 
-import { prisma } from "~/shared/db";
-import { isAdmin } from "~/shared/lib/auth";
-import { getCurrentSession } from "~/shared/lib/session";
+import { Prisma, prisma } from "~/shared/db";
+import { requireAdminUser } from "~/shared/lib/requireAdmin";
 
+import { deleteJewelryImage } from "../lib/cloudinaryStorage";
 import { VALIDATION_ERRORS } from "../lib/constants";
-import {
-  deleteJewelryImage,
-  saveJewelryImage,
-} from "../lib/jewelryImageStorage";
-import { hasUploadedImage, validateJewelryFields } from "../lib/validation";
+import { readImageReference } from "../lib/jewelryImageReference";
+import { validateJewelryFields } from "../lib/validation";
 import type { JewelryFormResult } from "../model/types";
 
 export type AddJewelryResult = JewelryFormResult;
@@ -20,15 +17,7 @@ export async function addJewelryAction(
   _prevState: JewelryFormResult,
   formData: FormData,
 ): Promise<JewelryFormResult> {
-  const session = await getCurrentSession();
-
-  if (!session?.user) {
-    redirect("/login");
-  }
-
-  if (!isAdmin(session.user)) {
-    redirect("/");
-  }
+  await requireAdminUser();
 
   const fields = validateJewelryFields(formData);
 
@@ -36,29 +25,39 @@ export async function addJewelryAction(
     return { success: false, error: fields.error };
   }
 
-  const imageValue = formData.get("image");
+  const imageResult = await readImageReference(formData);
 
-  if (!hasUploadedImage(imageValue)) {
+  if (!imageResult.success) {
+    return { success: false, error: imageResult.error };
+  }
+
+  if (!imageResult.reference) {
     return { success: false, error: VALIDATION_ERRORS.required };
   }
 
-  const savedImage = await saveJewelryImage(imageValue);
-
-  if (!savedImage.success) {
-    return { success: false, error: savedImage.error };
-  }
+  const { image, imagePublicId } = imageResult.reference;
 
   try {
     await prisma.jewelry.create({
       data: {
         ...fields.values,
-        image: savedImage.url,
+        image,
+        imagePublicId,
       },
     });
   } catch (error) {
-    await deleteJewelryImage(savedImage.url);
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      // The uploaded public id is already attached to another item. Never
+      // delete it here: that asset belongs to the other row.
+      return { success: false, error: VALIDATION_ERRORS.imageInUse };
+    }
+
+    await deleteJewelryImage(imagePublicId);
     throw error;
   }
 
-  redirect("/admin/add-jewelry");
+  redirect("/catalog");
 }

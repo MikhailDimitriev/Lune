@@ -14,7 +14,6 @@ export function EditJewelryForm({ id, initialValues }: EditJewelryFormProps) {
       initialValues={initialValues}
       submitLabel="Save Changes"
       pendingLabel="Saving..."
-      requireImage={false}
     />
   );
 }

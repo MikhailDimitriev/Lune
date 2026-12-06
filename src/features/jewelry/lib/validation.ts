@@ -1,4 +1,13 @@
-import { VALID_IMAGE_EXTENSIONS, VALID_JEWELRY_TYPES, VALIDATION_ERRORS } from "./constants";
+import {
+  MAX_IMAGE_SIZE_BYTES,
+  VALID_IMAGE_EXTENSIONS,
+  VALID_JEWELRY_TYPES,
+  VALIDATION_ERRORS,
+} from "./constants";
+
+export type ImageFileValidationResult =
+  | { success: true }
+  | { success: false; error: string };
 
 export function isValidImageFile(file: File): boolean {
   const fileName = file.name.toLowerCase();
@@ -9,10 +18,16 @@ export function isValidImageFile(file: File): boolean {
   );
 }
 
-export function hasUploadedImage(
-  value: FormDataEntryValue | null,
-): value is File {
-  return value instanceof File && value.name.length > 0 && value.size > 0;
+export function validateImageFile(file: File): ImageFileValidationResult {
+  if (file.size <= 0 || !isValidImageFile(file)) {
+    return { success: false, error: VALIDATION_ERRORS.invalidImage };
+  }
+
+  if (file.size > MAX_IMAGE_SIZE_BYTES) {
+    return { success: false, error: VALIDATION_ERRORS.imageTooLarge };
+  }
+
+  return { success: true };
 }
 
 export function isValidJewelryType(type: string): boolean {

@@ -2,13 +2,18 @@ export { useJewelryForm } from "./hooks/useJewelryForm";
 export { addJewelryAction, type AddJewelryResult } from "./api/addJewelry";
 export { editJewelryAction, type EditJewelryResult } from "./api/editJewelry";
 export { deleteJewelryAction } from "./api/deleteJewelry";
+export { deleteUploadedImageAction } from "./api/deleteUploadedImage";
+export { createUploadSignatureAction } from "./api/createUploadSignature";
 export type {
+  CreateUploadSignatureResult,
   DeleteJewelryAction,
   DeleteJewelryResult,
+  DeleteUploadedImageResult,
   JewelryFormAction,
   JewelryFormInitialValues,
   JewelryFormResult,
   JewelryFormValues,
+  UploadSignature,
 } from "./model/types";
 export {
   DEFAULT_SORT,

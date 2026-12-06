@@ -7,7 +7,7 @@ vi.mock("~/shared/auth", () => ({
   auth: authMock,
 }));
 
-import { proxy } from "../../../proxy";
+import { proxy } from "@/proxy";
 
 const request = () => new NextRequest("http://localhost/admin/add-jewelry");
 

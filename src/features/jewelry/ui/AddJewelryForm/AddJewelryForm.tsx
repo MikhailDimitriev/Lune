@@ -9,7 +9,6 @@ export function AddJewelryForm() {
       action={addJewelryAction}
       submitLabel="Add Jewelry"
       pendingLabel="Adding..."
-      requireImage
     />
   );
 }

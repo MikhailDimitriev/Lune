@@ -3,9 +3,9 @@
 import { redirect } from "next/navigation";
 
 import { Prisma, prisma } from "~/shared/db";
-import { isAdmin } from "~/shared/lib/auth";
-import { getCurrentSession } from "~/shared/lib/session";
+import { requireAdminUser } from "~/shared/lib/requireAdmin";
 
+import { deleteJewelryImage } from "../lib/cloudinaryStorage";
 import { VALIDATION_ERRORS } from "../lib/constants";
 import type { DeleteJewelryResult } from "../model/types";
 
@@ -16,18 +16,17 @@ export async function deleteJewelryAction(
     return { success: false, error: VALIDATION_ERRORS.notFound };
   }
 
-  const session = await getCurrentSession();
-
-  if (!session?.user) {
-    redirect("/login");
-  }
-
-  if (!isAdmin(session.user)) {
-    redirect("/");
-  }
+  await requireAdminUser();
 
   try {
-    await prisma.jewelry.delete({ where: { id } });
+    const deleted = await prisma.jewelry.delete({
+      where: { id },
+      select: { imagePublicId: true },
+    });
+
+    if (deleted.imagePublicId) {
+      await deleteJewelryImage(deleted.imagePublicId);
+    }
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&

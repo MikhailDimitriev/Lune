@@ -48,15 +48,15 @@ next-env.d.ts
 .env.test.local
 .env.production.local
 
+# Neon connection strings for migrations and Vercel (never commit)
+.env.neon
+
 # IDE
 .idea/
 .vscode/
 
 # prisma generated client
 src/shared/db/generated/
-
-# user uploaded images
-/public/jewelry/
 
 # general logs
 *.log
@@ -66,3 +66,4 @@ dist/
 dist-ssr/
 .cache/
 .parcel-cache/
+.neon
