@@ -1,10 +1,14 @@
-import { ContactsPage } from "~/_pages/contacts";
-import {Metadata} from "next";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Contacts — Lune",
-  description: "Get in touch with Lune Fine Jewelry.",
-};
+import { ContactsPage } from "~/_pages/contacts";
+import { createPageMetadata } from "~/shared/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Contacts",
+  description:
+    "Get in touch with Lune Fine Jewelry: sizing questions, custom pieces, studio visits and order support.",
+  path: "/contacts",
+});
 
 export default function ContactsPageRoute() {
   return <ContactsPage />;

@@ -64,3 +64,10 @@ export const getJewelryById = cache((id: number) =>
     where: { id },
   }),
 );
+
+export async function getJewelrySitemapEntries() {
+  return prisma.jewelry.findMany({
+    select: { id: true },
+    orderBy: { id: "asc" },
+  });
+}

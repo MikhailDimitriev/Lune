@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 
 import { getJewelryById } from "~/features/jewelry/index.server";
 import { parsePositiveInt } from "~/shared/lib/params";
+import { SITE_NAME, SITE_URL } from "~/shared/config/site";
+import { createPageMetadata } from "~/shared/lib/seo";
+import { JsonLd } from "~/shared/ui/JsonLd";
 import { JewelryPage } from "~/_pages/catalog";
 
 interface ProductPageProps {
@@ -27,15 +30,18 @@ export async function generateMetadata({
 
   if (!jewelry) {
     return {
-      title: "Jewelry not found — Lune",
+      title: "Jewelry not found",
       description: "The requested jewelry item could not be found.",
+      robots: { index: false, follow: true },
     };
   }
 
-  return {
-    title: `${jewelry.name} — Lune`,
-    description: `${jewelry.name} (${jewelry.type}) — ${jewelry.price.toNumber().toFixed(2)} USD.`,
-  };
+  return createPageMetadata({
+    title: jewelry.name,
+    description: `${jewelry.name} — handcrafted ${jewelry.type} by ${SITE_NAME} for ${jewelry.price.toNumber().toFixed(2)} USD.`,
+    path: `/catalog/${jewelry.id}`,
+    image: { url: jewelry.image, alt: jewelry.name },
+  });
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -46,5 +52,29 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  return <JewelryPage jewelry={jewelry} />;
+  const price = jewelry.price.toNumber();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: jewelry.name,
+    image: [jewelry.image],
+    description: `Handcrafted ${jewelry.type} by ${SITE_NAME}.`,
+    category: jewelry.type,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_URL}/catalog/${jewelry.id}`,
+      priceCurrency: "USD",
+      price: price.toFixed(2),
+      availability: "https://schema.org/InStock",
+    },
+  };
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <JewelryPage jewelry={jewelry} />
+    </>
+  );
 }

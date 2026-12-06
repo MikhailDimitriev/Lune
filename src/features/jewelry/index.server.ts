@@ -1,3 +1,7 @@
 import "server-only";
 
-export { getJewelries, getJewelryById } from "./api/queries";
+export {
+  getJewelries,
+  getJewelryById,
+  getJewelrySitemapEntries,
+} from "./api/queries";
