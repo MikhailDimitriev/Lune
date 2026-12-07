@@ -11,6 +11,7 @@ export interface PageMetadataImage {
   width?: number;
   height?: number;
   alt?: string;
+  type?: string;
 }
 
 interface PageMetadataOptions {
@@ -49,7 +50,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image.url],
+      images: [image],
     },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };

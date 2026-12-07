@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCloudinaryImageUrl } from "./cloudinaryImageUrl";
+import {
+  buildCloudinaryImageUrl,
+  buildCloudinarySocialImageUrl,
+} from "./cloudinaryImageUrl";
 
 const UPLOAD_BASE = "https://res.cloudinary.com/demo/image/upload";
 const VERSIONED_ASSET = "v1796476896/lune/dev/jewelry-abc.jpg";
@@ -54,5 +57,42 @@ describe("buildCloudinaryImageUrl", () => {
     `${UPLOAD_BASE}/`,
   ])("returns a non-jewelry source unchanged: %s", (src) => {
     expect(buildCloudinaryImageUrl(src, 640)).toBe(src);
+  });
+});
+
+describe("buildCloudinarySocialImageUrl", () => {
+  it("builds a padded 1200x630 JPEG from a versioned Cloudinary URL", () => {
+    expect(
+      buildCloudinarySocialImageUrl(`${UPLOAD_BASE}/${VERSIONED_ASSET}`),
+    ).toBe(
+      `${UPLOAD_BASE}/c_pad,w_1200,h_630,b_auto,f_jpg,q_auto/${VERSIONED_ASSET}`,
+    );
+  });
+
+  it("adds transformations before the folder when there is no version", () => {
+    const asset = "lune/dev/jewelry-abc.webp";
+
+    expect(buildCloudinarySocialImageUrl(`${UPLOAD_BASE}/${asset}`)).toBe(
+      `${UPLOAD_BASE}/c_pad,w_1200,h_630,b_auto,f_jpg,q_auto/${asset}`,
+    );
+  });
+
+  it("preserves query parameters", () => {
+    expect(
+      buildCloudinarySocialImageUrl(`${UPLOAD_BASE}/${VERSIONED_ASSET}?v=2`),
+    ).toBe(
+      `${UPLOAD_BASE}/c_pad,w_1200,h_630,b_auto,f_jpg,q_auto/${VERSIONED_ASSET}?v=2`,
+    );
+  });
+
+  it.each([
+    "/_next/static/media/hero-jewelry.abc123.png",
+    "blob:http://localhost:3000/8f3c2a1e",
+    "https://example.com/images/ring.jpg",
+    "http://res.cloudinary.com/demo/image/upload/v1/lune/dev/ring.jpg",
+    "https://res.cloudinary.com/demo/video/upload/v1/lune/dev/clip.mp4",
+    `${UPLOAD_BASE}/`,
+  ])("returns null for a non-jewelry source: %s", (src) => {
+    expect(buildCloudinarySocialImageUrl(src)).toBeNull();
   });
 });

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 
 import { getJewelryById } from "~/features/jewelry/index.server";
 import { parsePositiveInt } from "~/shared/lib/params";
-import { SITE_NAME, SITE_URL } from "~/shared/config/site";
+import { SITE_NAME, SITE_OG_IMAGE, SITE_URL } from "~/shared/config/site";
+import { buildCloudinarySocialImageUrl } from "~/shared/lib/cloudinaryImageUrl";
 import { createPageMetadata } from "~/shared/lib/seo";
 import { JsonLd } from "~/shared/ui/JsonLd";
 import { JewelryPage } from "~/_pages/catalog";
@@ -36,11 +37,22 @@ export async function generateMetadata({
     };
   }
 
+  const socialImageUrl = buildCloudinarySocialImageUrl(jewelry.image);
+  const image = socialImageUrl
+    ? {
+        url: socialImageUrl,
+        width: SITE_OG_IMAGE.width,
+        height: SITE_OG_IMAGE.height,
+        alt: `${jewelry.name} — ${SITE_NAME}`,
+        type: "image/jpeg",
+      }
+    : { url: jewelry.image, alt: jewelry.name };
+
   return createPageMetadata({
     title: jewelry.name,
     description: `${jewelry.name} — handcrafted ${jewelry.type} by ${SITE_NAME} for ${jewelry.price.toNumber().toFixed(2)} USD.`,
     path: `/catalog/${jewelry.id}`,
-    image: { url: jewelry.image, alt: jewelry.name },
+    image,
   });
 }
 

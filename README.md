@@ -83,6 +83,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `DATABASE_POOL_MAX` | No | Maximum connections per app instance. Defaults to `5`; keep it small behind a pooled database endpoint. |
 | `NEXTAUTH_SECRET` | Yes | Secret used to sign session tokens. Generate it with `openssl rand -base64 32`. |
 | `NEXTAUTH_URL` | No | Public application URL, for example `http://localhost:3000`. Optional on Vercel, where the host is inferred from the request. Do not set it for Preview deployments. |
+| `NEXT_PUBLIC_SITE_URL` | No | Public origin used for canonical URLs, social metadata, sitemap and robots. Falls back to `VERCEL_PROJECT_PRODUCTION_URL` on Vercel, then to the production domain in `src/shared/config/site.ts`. |
 | `TEST_DATABASE_URL` | No | Database used by integration tests. When omitted, the test runner derives `<database>_test` from `DATABASE_URL` and creates it if needed. |
 | `CLOUDINARY_CLOUD_NAME` | Yes | Cloudinary cloud name. |
 | `CLOUDINARY_API_KEY` | Yes | Cloudinary API key. Safe to send to the browser as part of a signed upload. |
@@ -181,6 +182,22 @@ Assets newer than 24 hours are always skipped. Change the threshold with
 assets, `blob:` previews, and third-party URLs unchanged. Vercel image optimization is
 not used for jewelry photos.
 
+## SEO
+
+Canonical URLs, Open Graph and Twitter metadata, the sitemap and robots rules all
+derive from one public origin: `NEXT_PUBLIC_SITE_URL`, then
+`VERCEL_PROJECT_PRODUCTION_URL`, then the fallback in `src/shared/config/site.ts`.
+Set `NEXT_PUBLIC_SITE_URL` explicitly when the public domain differs from the Vercel
+project domain.
+
+- `src/shared/lib/seo.ts` builds page metadata (title, description, canonical, Open
+  Graph and Twitter card) and is used by every public route.
+- `app/sitemap.ts` lists static pages and jewelry details; it revalidates hourly.
+- `app/robots.ts` allows public pages and disallows `/admin/`, `/api/` and `/cart`.
+- `public/og-image.jpg` (home) and `public/og-catalog.jpg` (catalog) are 1200×630
+  JPEGs. Product pages generate a padded 1200×630 Cloudinary variant so previews
+  are not cropped.
+
 ## Tests
 
 Unit tests are fast and do not touch the database:
@@ -221,6 +238,9 @@ Cloudinary Free account. No persistent filesystem is required.
    Production and Preview:
    - `DATABASE_URL`: Neon pooled connection string
    - `NEXTAUTH_SECRET`: a generated secret
+   - `NEXT_PUBLIC_SITE_URL`: the public production origin, for example
+     `https://lune-jewelry-bice.vercel.app`. Set it for Production only; preview
+     deployments fall back to `VERCEL_PROJECT_PRODUCTION_URL`.
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
    - `CLOUDINARY_FOLDER`: `lune/jewelry` for Production, `lune/dev` for Preview.
      Always set it explicitly; the `lune/dev` default is for local development.

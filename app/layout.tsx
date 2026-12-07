@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [SITE_OG_IMAGE.url],
+    images: [SITE_OG_IMAGE],
   },
   formatDetection: { telephone: false, address: false, email: false },
 };
