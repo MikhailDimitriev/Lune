@@ -3,7 +3,7 @@
 import type { RefObject } from "react";
 
 import { FormError } from "../FormError";
-import { JewelryImagePreview } from "../JewelryImagePreview";
+import { JewelryImagePreview } from "~/features/jewelry";
 
 interface JewelryImageUploadProps {
   fileInputRef: RefObject<HTMLInputElement | null>;
