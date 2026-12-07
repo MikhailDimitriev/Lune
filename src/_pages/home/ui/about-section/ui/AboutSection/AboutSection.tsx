@@ -1,16 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
+
 import jewelryBox from "~/shared/assets/about/jewelry-box.webp";
 
 export const AboutSection = () => {
   return (
-    <section className="custom-bg-gold inline-padding py-16 relative overflow-hidden">
-      <img
-        src={jewelryBox.src}
-        alt=""
-        className="pointer-events-none absolute object-cover inset-y-0 right-0 hidden h-full w-1/2 md:block"
-      />
+    <section className="custom-bg-gold inline-padding relative overflow-hidden py-16">
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 md:block">
+        <Image
+          src={jewelryBox}
+          alt=""
+          fill
+          sizes="50vw"
+          className="object-cover"
+        />
+      </div>
 
-      <div className="text-black flex md:w-1/3 flex-col gap-12 leading-relaxed text-balance relative z-10">
+      <div className="relative z-10 flex flex-col gap-12 text-balance leading-relaxed text-black md:w-1/3">
         <p className="text-sm tracking-widest uppercase">
           About Lune
         </p>
@@ -19,7 +25,7 @@ export const AboutSection = () => {
           Inspired by <span className="italic">moonlight</span>
         </h2>
 
-        <p className="text-lg text-balance">
+        <p className="text-balance text-lg">
           LUNE is a jewelry brand born from a love of the moon, stars and
           everything that makes us feel alive
         </p>

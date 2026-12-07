@@ -1,20 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
+
 import heroBg from "~/shared/assets/bg-images/hero-jewelry.webp";
 
 export const Hero = () => {
   return (
-    <section
-      className="inline-padding relative -mt-16 flex min-h-[85vh] items-center overflow-hidden bg-no-repeat bg-cover bg-center pt-16 lg:-mt-20 lg:pt-20"
-      style={{ backgroundImage: `url(${heroBg.src})` }}
-    >
+    <section className="inline-padding relative -mt-16 flex min-h-[85vh] items-center overflow-hidden pt-16 lg:-mt-20 lg:pt-20">
+      <Image
+        src={heroBg}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
       <div className="absolute inset-0 bg-linear-to-r from-dark to-transparent" />
 
-      <div className="custom-text-gold flex flex-col gap-12 justify-start items-start relative max-w-lg">
-        <p className="star-after sm:text-[16px] max-w-1/2 tracking-wider">
+      <div className="custom-text-gold relative flex max-w-lg flex-col items-start justify-start gap-12">
+        <p className="star-after max-w-1/2 tracking-wider sm:text-[16px]">
           Jewelry that whispers your story
         </p>
 
-        <h1 className="">
+        <h1>
           BEAUTY IN EVERY
           <span className="italic"> detail</span>
         </h1>

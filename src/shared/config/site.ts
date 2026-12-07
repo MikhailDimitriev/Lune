@@ -39,3 +39,10 @@ export const SITE_OG_IMAGE = {
   height: 630,
   alt: "Lune fine jewelry — beauty in every detail",
 };
+
+export const SITE_CATALOG_OG_IMAGE = {
+  url: "/og-catalog.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Lune fine jewelry collection — necklaces, earrings, rings and bracelets",
+};

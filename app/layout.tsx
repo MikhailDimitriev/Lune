@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { Header } from "~/widgets/header";
+import { Inter, Playfair_Display } from "next/font/google";
+import React from "react";
+
 import { Footer } from "~/widgets/footer";
-import { Notifications } from "~/shared/ui/notifications";
+import { Header } from "~/widgets/header";
 import {
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
@@ -10,8 +12,21 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "~/shared/config/site";
+import { Notifications } from "~/shared/ui/notifications";
+
 import "./globals.css";
-import React from "react";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -61,23 +76,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:wght@400..900&display=swap"
-        />
-      </head>
-      <body className="min-h-screen flex flex-col">
+    <html lang="en" className={`${inter.variable} ${playfairDisplay.variable}`}>
+      <body className="min-h-screen flex flex-col font-sans">
         <Header />
         {children}
         <Footer />
