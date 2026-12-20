@@ -26,13 +26,13 @@ export const NewsSubscriptionForm = () => {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Your email"
               required
-              className="w-full border p-3 rounded-xl border-gold/25 text-sm transition-colors duration-100"
+              className="w-full rounded-full border border-gold/25 bg-white/5 py-3 pr-14 pl-5 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-gold"
             />
 
             <button
               type="submit"
               aria-label="Subscribe"
-              className="absolute top-1/2 right-0 -translate-y-1/2 p-3 rounded-xl border border-gold/25 text-white transition-colors hover:opacity-60"
+              className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-full bg-gold p-2.5 text-dark transition-colors hover:bg-gold-light"
             >
               <svg
                 viewBox="0 0 24 24"

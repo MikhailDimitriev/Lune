@@ -11,7 +11,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <main className="bg-dark flex items-center justify-center px-4 py-12">
+    <main className="custom-bg-gold flex items-center justify-center px-6 py-16 sm:py-24">
       <div className="w-full max-w-md">
         <LoginForm />
       </div>

@@ -6,21 +6,16 @@ interface JewelryInfoProps {
 
 export function JewelryInfo({ type, name, price }: JewelryInfoProps) {
   return (
-    <div className="flex flex-col gap-2">
-
-      <span className="text-[16px] tracking-widest uppercase font-semibold">
+    <div className="flex flex-col gap-4">
+      <span className="star-after text-[12px] uppercase tracking-[0.3em] text-dark/60">
         {type}
       </span>
 
-      <h1 className="font-bold text-dark text-4xl!">
-        {name}
-      </h1>
+      <h1 className="text-5xl! lg:text-6xl! leading-[1.05] text-dark">{name}</h1>
 
-      <div className="flex items-baseline gap-4">
-        <p className="text-xl lg:text-2xl font-display font-medium tracking-wide">
-          ${price.toFixed(2)}
-        </p>
-      </div>
+      <p className="font-display text-3xl font-medium tracking-wide text-dark/90">
+        ${price.toFixed(2)}
+      </p>
     </div>
   );
 }

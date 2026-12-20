@@ -3,7 +3,7 @@ import { ReviewsItem } from "../ReviewsItem";
 
 const ReviewsList = () => {
   return (
-    <div className="flex w-full flex-col divide-y-2 divide-black lg:flex-row lg:divide-x-2 lg:divide-y-0">
+    <div className="grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       {reviews.map((review) => (
         <ReviewsItem key={review.name} {...review} />
       ))}

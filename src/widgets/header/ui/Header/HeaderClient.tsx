@@ -17,9 +17,9 @@ export function HeaderClient({ isAuth, count }: HeaderClientProps) {
 
   return (
     <header
-      className={`min-w-screen inline-padding sticky top-0 z-50 mx-auto flex h-16 items-center justify-between gap-4 border-b text-white transition-colors duration-300 lg:h-20 relative ${
+      className={`inline-padding sticky top-0 z-50 flex h-16 w-full items-center justify-between gap-6 border-b text-white transition-colors duration-300 lg:h-20 ${
         solid
-          ? "border-gold/25 bg-dark backdrop-blur"
+          ? "border-gold/20 bg-dark/90 backdrop-blur-md"
           : "border-transparent bg-transparent"
       }`}
     >

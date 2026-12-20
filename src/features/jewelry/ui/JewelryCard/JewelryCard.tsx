@@ -12,6 +12,12 @@ interface JewelryCardProps extends JewelryItem {
   isAdded: boolean;
 }
 
+const cartButton =
+  "flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-dark px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-dark transition hover:bg-dark hover:text-gold-light disabled:pointer-events-none disabled:opacity-50";
+
+const removeButton =
+  "flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-dark bg-dark px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light transition hover:bg-dark/85 disabled:pointer-events-none disabled:opacity-50";
+
 export default function JewelryCard({
   id,
   type,
@@ -25,49 +31,68 @@ export default function JewelryCard({
   const formattedPrice = price.toFixed(2);
 
   return (
-    <article className="flex flex-col gap-2 bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition">
-      <div className="aspect-square rounded-lg overflow-hidden bg-gray-50">
-        <Link href={`/catalog/${id}`} className="relative block w-full h-full">
+    <article className="group flex h-full flex-col gap-4 rounded-3xl bg-white/45 p-3 ring-1 ring-dark/5 backdrop-blur-sm transition-all duration-500 hover:bg-white/70 hover:shadow-xl hover:shadow-dark/10">
+      <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-dark/10">
+        <Link
+          href={`/catalog/${id}`}
+          className="relative block h-full w-full"
+          aria-label={name}
+        >
           <Image
             src={image}
             alt={name}
             fill
-            sizes="(max-width: 768px) 100vw, 25vw"
-            className="object-cover"
+            sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
+          <span className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-dark/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </Link>
-      </div>
-
-      <h2 className="font-semibold text-gray-900 mb-2 text-xl!">
-        <Link
-          href={`/catalog/${id}`}
-          className="text-dark hover:underline underline-offset-8"
-        >
-          {name}
-        </Link>
-      </h2>
-
-      <p className="text-sm text-gray-500">{type}</p>
-
-      <p className="text-base font-medium text-gray-900">
-        ${formattedPrice}
-      </p>
-
-      <div className="flex items-center gap-2">
-        {isAdded ? (
-          <RemoveFromCartButton jewelryId={id} isLoggedIn={isLoggedIn} />
-        ) : (
-          <AddToCartButton jewelryId={id} isLoggedIn={isLoggedIn} />
-        )}
 
         {isAdmin && (
           <Link
             href={`/admin/edit-jewelry/${id}`}
-            className="px-3 py-2 rounded border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition flex items-center gap-1"
+            aria-label={`Edit ${name}`}
+            className="absolute top-3 right-3 rounded-full bg-white/85 p-2 text-dark transition hover:bg-white"
           >
             <Settings size={14} strokeWidth={1.5} />
-            Edit
           </Link>
+        )}
+
+      </div>
+
+      <div className="flex flex-col gap-1 border-t border-dark/10 px-2 pt-3 pb-2">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-dark/50">
+          {type}
+        </p>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="font-display text-xl! font-medium tracking-wide">
+            <Link
+              href={`/catalog/${id}`}
+              className="text-dark transition-colors hover:text-gold"
+            >
+              {name}
+            </Link>
+          </h2>
+          <p className="shrink-0 text-base font-medium text-dark">
+            ${formattedPrice}
+          </p>
+        </div>
+      </div>
+
+      {/* Cart action: always visible inside the card (same buttons and behavior as before) */}
+      <div className="mt-auto px-2 pb-2">
+        {isAdded ? (
+          <RemoveFromCartButton
+            jewelryId={id}
+            isLoggedIn={isLoggedIn}
+            className={removeButton}
+          />
+        ) : (
+          <AddToCartButton
+            jewelryId={id}
+            isLoggedIn={isLoggedIn}
+            className={cartButton}
+          />
         )}
       </div>
     </article>

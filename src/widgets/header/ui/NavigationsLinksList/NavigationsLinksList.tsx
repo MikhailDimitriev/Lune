@@ -23,7 +23,7 @@ const NavigationsLinksList = ({
     <nav
       className={
         className ??
-        "hidden lg:flex justify-between items-center gap-12 text-[12px] font-medium tracking-[0.2em] uppercase lg:gap-20 lg:text-[13px]"
+        "hidden lg:flex items-center gap-8 whitespace-nowrap text-[12px] font-medium tracking-[0.2em] uppercase xl:gap-14 lg:text-[13px]"
       }
     >
       {links.map((link) => {
@@ -33,7 +33,7 @@ const NavigationsLinksList = ({
             key={link.to}
             href={link.to}
             onClick={onNavigate}
-            className={`p-1 transition-colors hover:text-gold ${isActive ? "text-gold" : "text-white/80"}`}
+            className={`relative p-1 transition-colors hover:text-gold after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold after:transition-transform after:duration-300 ${isActive ? "text-gold after:scale-x-100" : "text-white/80 after:scale-x-0 hover:after:scale-x-100"}`}
           >
             {link.label}
           </Link>

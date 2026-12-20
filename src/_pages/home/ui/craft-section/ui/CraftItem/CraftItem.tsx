@@ -8,12 +8,14 @@ export type CraftItemProps = {
 
 export const CraftItem = ({ Icon, title, description }: CraftItemProps) => {
   return (
-    <div className="flex flex-1 flex-col items-center gap-5 px-6 py-8 text-center">
+    <div className="group flex flex-1 flex-col items-center gap-3 px-2 py-6 text-center sm:gap-5 sm:px-6 sm:py-10">
       <Icon />
-      <h3 className="font-display text-xl font-medium tracking-wide">
+      <h3 className="font-display text-lg font-medium sm:text-xl tracking-wide text-gold-light">
         {title}
       </h3>
-      <p className="text-[16px] leading-relaxed">{description}</p>
+      <p className="max-w-60 text-[13px] leading-relaxed sm:text-[15px] text-white/60">
+        {description}
+      </p>
     </div>
   );
 };

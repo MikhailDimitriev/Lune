@@ -40,6 +40,11 @@ export default async function CartPage() {
           Your Cart
         </h1>
 
+        <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-dark/70">
+          Demo cart: you can add and remove items and see the total, but checkout
+          is not implemented.
+        </p>
+
         <JewelryList
           jewelries={cartData.jewelries}
           isLoggedIn

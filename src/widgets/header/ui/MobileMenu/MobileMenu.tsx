@@ -50,7 +50,7 @@ export function MobileMenu({ links, isAuth, count }: MobileMenuProps) {
         >
           <NavigationsLinksList
             links={links}
-            className="flex flex-col gap-4 text-[13px]"
+            className="flex flex-col items-center gap-5 text-[13px] uppercase tracking-[0.2em]"
             onNavigate={close}
           />
 

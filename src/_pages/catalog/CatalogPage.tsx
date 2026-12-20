@@ -59,11 +59,14 @@ export default async function CatalogPage({
   const hasActiveControls = Boolean(query || type || sort !== DEFAULT_SORT);
 
   return (
-    <main className="inline-padding bg-white custom-bg-gold">
+    <main className="inline-padding custom-bg-gold pb-12">
       <div className="max-w-7xl mx-auto">
-        <h1 className="font-bold text-dark p-2 lg:p-8 text-center text-[64px]!">
-          Jewelry Collection
-        </h1>
+        <div className="flex flex-col items-center gap-4 pt-12 pb-10 text-center lg:pt-16">
+          <p className="eyebrow text-dark/70">Lune fine jewelry</p>
+          <h1 className="text-dark text-5xl! lg:text-7xl!">
+            Jewelry collection
+          </h1>
+        </div>
 
         {admin && (
           <Link

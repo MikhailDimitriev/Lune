@@ -3,7 +3,7 @@ import { CraftItem } from "../CraftItem";
 
 const CraftList = () => {
   return (
-    <div className="flex w-full flex-col divide-y divide-[custom-text-gold] lg:flex-row lg:divide-x-2 lg:divide-y-0">
+    <div className="grid w-full max-w-7xl grid-cols-2 divide-gold/15 lg:grid-cols-4 lg:divide-x">
       {craftItems.map((item) => (
         <CraftItem key={item.title} {...item} />
       ))}

@@ -18,7 +18,7 @@ export default function JewelryList({
 
   return (
     <ul
-      className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-6 pb-6"
+      className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 pb-12"
       role="list"
     >
       {jewelries.map((jewelry) => (

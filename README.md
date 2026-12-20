@@ -1,32 +1,61 @@
 # Lune — Fine Jewelry
 
-Lune is a jewelry storefront built with Next.js. It includes a public catalog, authentication, a cart, and an admin area for managing jewelry items and their images.
+Lune is a jewelry storefront demo built with Next.js. It includes a public catalog, product pages, authentication, a demo cart, and an admin area for managing jewelry items and images.
+
+**Live demo:** https://lune-jewelry-bice.vercel.app/
+
+> Portfolio/demo project: the cart supports adding/removing items and total calculation, but checkout, payments, and order processing are intentionally not implemented.
 
 ## Features
 
-- Public pages: home, catalog, jewelry details, about, craftsmanship, FAQ, and contacts
-- Catalog search by name, sorting, type filters, and pagination
-- Credentials authentication with case-insensitive emails and role-based access
-- Shopping cart with add/remove actions and a derived total
-- Admin area protected by role: create, edit, and delete jewelry, upload images
-- Signed browser-to-Cloudinary image uploads with progress, cancellation, and orphan cleanup
-- Responsive header/footer, loading states, error boundary, and toast notifications
+- Public pages: home, catalog, jewelry details, about, craftsmanship, FAQ, contacts, and a custom 404 page
+- Catalog with name search, type filter, sorting, and pagination
+- Product pages with server-rendered metadata and JSON-LD
+- Credentials authentication (email + password) with case-insensitive emails
+- Role-based access control (`USER` / `ADMIN`)
+- Demo shopping cart with add/remove actions and a derived total
+- Admin area for creating, editing, and deleting jewelry items
+- Signed direct browser-to-Cloudinary image uploads with progress, cancellation, and orphan cleanup
+- SEO setup: metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD, sitemap, and robots rules
+- Responsive UI, loading skeletons, error boundary, and toast notifications
 
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
-- React 19 and TypeScript
+- React 19 + TypeScript
 - Tailwind CSS 4
-- [Prisma 7](https://www.prisma.io/) with PostgreSQL and the `pg` driver adapter
-- [Auth.js / NextAuth v5](https://authjs.dev/) with JWT sessions
-- [Cloudinary](https://cloudinary.com/) for image storage and transformations
+- [Prisma 7](https://www.prisma.io/) + PostgreSQL (`pg` adapter)
+- [Auth.js / NextAuth v5](https://authjs.dev/) (Credentials provider, JWT sessions)
+- [Cloudinary](https://cloudinary.com/) (image storage/transformations)
 - Zod 4, bcryptjs, Vitest
+
+## Project structure
+
+The project follows a feature-sliced structure:
+
+```text
+app/                 Next.js routes (thin wrappers around pages)
+src/_pages/          Page compositions
+src/widgets/         Header and footer
+src/features/        Auth and jewelry features (forms, actions, validation)
+src/entities/        Cart and jewelry domain models
+src/shared/          DB, auth config, SEO/config, UI kit, shared utilities
+src/test/            Test helpers and test-only replacements
+prisma/              Prisma schema and migrations
+scripts/             Dev/test/maintenance scripts
+public/              Static assets (including OG images)
+```
+
+Path aliases:
+
+- `~/*` → `src/*`
+- `@/*` → project root
 
 ## Requirements
 
-- Node.js 22.12 or newer (Prisma 7 requirement; LTS recommended)
+- Node.js 22.12+ (Prisma 7 requirement; LTS recommended)
 - npm
-- Docker (for the local PostgreSQL container)
+- Docker (for local PostgreSQL via `docker-compose.yml`)
 
 ## Getting started
 
@@ -36,7 +65,7 @@ Lune is a jewelry storefront built with Next.js. It includes a public catalog, a
    npm install
    ```
 
-   `postinstall` regenerates the Prisma client automatically.
+   `postinstall` runs `prisma generate`.
 
 2. Start PostgreSQL:
 
@@ -44,22 +73,27 @@ Lune is a jewelry storefront built with Next.js. It includes a public catalog, a
    docker compose up -d
    ```
 
-3. Create the environment file:
+   The default compose file exposes PostgreSQL on `localhost:5432`.
+
+3. Create an environment file:
 
    ```bash
    cp .env.example .env
    ```
 
-   On Windows PowerShell use `Copy-Item .env.example .env`.
+   On Windows PowerShell:
 
-4. Fill in `NEXTAUTH_SECRET` and the `CLOUDINARY_*` values. A generated secret works well:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+4. Fill in environment variables (see the table below). At minimum set `DATABASE_URL`, `NEXTAUTH_SECRET`, and Cloudinary credentials if you want admin image uploads to work.
+
+   Generate a secret:
 
    ```bash
    openssl rand -base64 32
    ```
-
-   Uploads are disabled until `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
-   `CLOUDINARY_API_SECRET` are set.
 
 5. Apply database migrations:
 
@@ -77,20 +111,24 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
+See `.env.example` for a template.
+
 | Variable | Required | Description |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection string used by the app and Prisma. |
-| `DATABASE_POOL_MAX` | No | Maximum connections per app instance. Defaults to `5`; keep it small behind a pooled database endpoint. |
-| `NEXTAUTH_SECRET` | Yes | Secret used to sign session tokens. Generate it with `openssl rand -base64 32`. |
-| `NEXTAUTH_URL` | No | Public application URL, for example `http://localhost:3000`. Optional on Vercel, where the host is inferred from the request. Do not set it for Preview deployments. |
-| `NEXT_PUBLIC_SITE_URL` | No | Public origin used for canonical URLs, social metadata, sitemap and robots. Falls back to `VERCEL_PROJECT_PRODUCTION_URL` on Vercel, then to the production domain in `src/shared/config/site.ts`. |
-| `TEST_DATABASE_URL` | No | Database used by integration tests. When omitted, the test runner derives `<database>_test` from `DATABASE_URL` and creates it if needed. |
-| `CLOUDINARY_CLOUD_NAME` | Yes | Cloudinary cloud name. |
-| `CLOUDINARY_API_KEY` | Yes | Cloudinary API key. Safe to send to the browser as part of a signed upload. |
-| `CLOUDINARY_API_SECRET` | Yes | Cloudinary API secret. Server-only; never expose it to the client. |
-| `CLOUDINARY_FOLDER` | No | Asset folder. Defaults to `lune/dev`; use `lune/jewelry` in production. |
+| `DATABASE_POOL_MAX` | No | Max connections per app instance. Defaults to `5`; keep it small behind a pooled DB endpoint. |
+| `NEXTAUTH_SECRET` | Yes | Secret used to sign Auth.js/JWT session tokens. |
+| `NEXTAUTH_URL` | No | Public app URL (e.g. `http://localhost:3000`). Optional on Vercel where host can be inferred. Do not set for Preview deployments. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Public origin used for canonical URLs, Open Graph/Twitter metadata, sitemap, and robots. Falls back to `VERCEL_PROJECT_PRODUCTION_URL`, then to the fallback in `src/shared/config/site.ts`. |
+| `TEST_DATABASE_URL` | No | Database used by integration tests. If omitted, the test runner derives `<database>_test` from `DATABASE_URL`. |
+| `CLOUDINARY_CLOUD_NAME` | Yes for uploads | Cloudinary cloud name. |
+| `CLOUDINARY_API_KEY` | Yes for uploads | Cloudinary API key. |
+| `CLOUDINARY_API_SECRET` | Yes for uploads | Cloudinary API secret (server-only). |
+| `CLOUDINARY_FOLDER` | No | Cloudinary folder. Defaults to `lune/dev`; use `lune/jewelry` in production. |
 
-See `.env.example` for a template.
+Notes:
+- Admin image uploads are disabled until all `CLOUDINARY_*` variables are configured.
+- For correct SEO URLs in production, set `NEXT_PUBLIC_SITE_URL` explicitly to your public domain.
 
 ## Scripts
 
@@ -100,172 +138,169 @@ See `.env.example` for a template.
 | `npm run build` | Create a production build. |
 | `npm run start` | Start the production server. |
 | `npm run lint` | Run ESLint. |
-| `npm test` | Run unit tests. |
+| `npm test` | Run unit tests (Vitest). |
 | `npm run test:watch` | Run unit tests in watch mode. |
-| `npm run test:integration` | Prepare a test database and run integration tests. |
-| `npm run db:generate` | Regenerate the Prisma client. |
-| `npm run db:migrate` | Create and apply migrations in development. |
-| `npm run db:push` | Push the Prisma schema without creating a migration. |
-| `npm run cloudinary:cleanup-orphans` | List unreferenced Cloudinary assets older than 24 hours (dry run). Add `-- --apply` to delete them. |
-
-## Project structure
-
-The project follows a feature-sliced structure:
-
-```text
-app/                 Next.js routes (thin wrappers around pages)
-src/_pages/          Page compositions
-src/widgets/         Header and footer
-src/features/        Auth and jewelry features (forms, actions, validation)
-src/entities/        Cart and jewelry domain models
-src/shared/          Database, auth config, UI kit, and shared utilities
-src/test/            Test helpers and test-only replacements
-prisma/              Prisma schema and migrations
-scripts/             Development and test tooling
-```
-
-Path aliases:
-
-- `~/*` maps to `src/*`
-- `@/*` maps to the project root
+| `npm run test:integration` | Prepare a test DB and run integration tests. |
+| `npm run db:generate` | Regenerate Prisma client. |
+| `npm run db:migrate` | Create/apply migrations in development. |
+| `npm run db:push` | Push Prisma schema without creating a migration. |
+| `npm run cloudinary:cleanup-orphans` | List unreferenced Cloudinary assets older than 24h (dry run). Add `-- --apply` to delete. |
 
 ## Authentication and admin access
 
-Users register with an email and password. Emails are normalized to lowercase and stored in a `CITEXT` column, so addresses are case-insensitive.
-
-New accounts receive the `USER` role. There is no admin UI for granting roles yet, so promote a user directly in the database:
+- Users register with email/password.
+- Emails are normalized to lowercase and stored as `CITEXT` (case-insensitive).
+- New users get the `USER` role by default.
+- There is no admin UI for role management yet; promote a user directly in SQL:
 
 ```sql
 UPDATE "User" SET "role" = 'ADMIN' WHERE "email" = 'you@example.com';
 ```
 
-Sign out and back in afterwards: the role is copied into the JWT at login, so an
-existing session keeps the old role until it is reissued.
+After changing a role, sign out and sign in again (the role is stored in the JWT at login).
 
-The admin area is available at `/admin/add-jewelry` and `/admin/edit-jewelry/:id`. Access is guarded by `proxy.ts`.
+Admin routes:
+- `/admin/add-jewelry`
+- `/admin/edit-jewelry/:id`
 
-## Images
+Protection:
+- Route access is guarded in `proxy.ts` (middleware proxy).
+- Server actions/pages also enforce admin checks server-side.
 
-Jewelry images are stored in Cloudinary. The browser uploads them directly; the file
-never passes through a server action.
+## Images (Cloudinary)
 
-The upload flow is:
+Jewelry images are stored in Cloudinary. Files are uploaded directly from the browser (not through a server action body).
 
-1. `createUploadSignatureAction` (admin only) generates a `public_id`, timestamp,
-   folder, allowed formats, and an HMAC signature. The API secret stays on the server.
-2. The browser posts the file and the signed parameters to the Cloudinary upload API
-   with `XMLHttpRequest`, which provides progress reporting and cancellation.
-3. The server action re-validates the `image` / `imagePublicId` pair through the
-   Cloudinary Admin API before writing it to the database: ownership, exact
-   `secure_url`, resource type, format, and the 5 MB limit.
+Upload flow:
+1. `createUploadSignatureAction` (admin-only) generates a signed upload payload (`public_id`, timestamp, folder, allowed formats, signature).
+2. The browser uploads the file directly to Cloudinary (`XMLHttpRequest`, so progress/cancel are supported).
+3. The server validates the submitted `image` / `imagePublicId` pair via Cloudinary Admin API before saving (ownership/folder, exact `secure_url`, resource type, format, size limit).
 
-`Jewelry.image` stores the Cloudinary `secure_url`; `Jewelry.imagePublicId` stores the
-`public_id`. The folder is `lune/dev` locally and `lune/jewelry` in production. When an
-image is replaced or a jewelry item is deleted, the old asset is removed from
-Cloudinary. Uploads that are cancelled or removed before saving are cleaned up through
-`deleteUploadedImageAction`.
+Behavior details:
+- `Jewelry.image` stores the Cloudinary `secure_url`.
+- `Jewelry.imagePublicId` stores the Cloudinary `public_id`.
+- When an image is replaced or a jewelry item is deleted, the old Cloudinary asset is removed.
+- Canceled/removed unsaved uploads are cleaned up via `deleteUploadedImageAction`.
 
-If a tab closes between upload and save, the asset can be left behind. The cleanup
-script lists assets in the configured folder that are not referenced by any jewelry
-row, prints them, and only deletes with an explicit flag:
+Orphan cleanup (for uploads left behind if a tab closes before save):
 
 ```bash
-npm run cloudinary:cleanup-orphans
+npm run cloudinary:cleanup-orphans          # dry run
 npm run cloudinary:cleanup-orphans -- --apply
 ```
 
-Assets newer than 24 hours are always skipped. Change the threshold with
-`--older-than-hours=<n>`.
+Assets newer than 24 hours are skipped by default. Use `--older-than-hours=<n>` to change the threshold.
 
-`next/image` uses `src/shared/lib/cloudinaryLoader.ts`, which adds
-`f_auto,q_auto,w_<width>,c_limit` to Cloudinary URLs and leaves local `/_next/...`
-assets, `blob:` previews, and third-party URLs unchanged. Vercel image optimization is
-not used for jewelry photos.
+`next/image` uses a custom loader (`src/shared/lib/cloudinaryLoader.ts`) that adds `f_auto,q_auto,w_<width>,c_limit` for Cloudinary URLs and leaves local/`blob:`/non-Cloudinary URLs unchanged.
 
 ## SEO
 
-Canonical URLs, Open Graph and Twitter metadata, the sitemap and robots rules all
-derive from one public origin: `NEXT_PUBLIC_SITE_URL`, then
-`VERCEL_PROJECT_PRODUCTION_URL`, then the fallback in `src/shared/config/site.ts`.
-Set `NEXT_PUBLIC_SITE_URL` explicitly when the public domain differs from the Vercel
-project domain.
+The project includes a basic production-style SEO setup for a storefront demo.
 
-- `src/shared/lib/seo.ts` builds page metadata (title, description, canonical, Open
-  Graph and Twitter card) and is used by every public route.
-- `app/sitemap.ts` lists static pages and jewelry details; it revalidates hourly.
-- `app/robots.ts` allows public pages and disallows `/admin/`, `/api/` and `/cart`.
-- `public/og-image.jpg` (home) and `public/og-catalog.jpg` (catalog) are 1200×630
-  JPEGs. Product pages generate a padded 1200×630 Cloudinary variant so previews
-  are not cropped.
+### What is implemented
+
+- **Central site config** (`src/shared/config/site.ts`)
+  - Resolves the public site origin from `NEXT_PUBLIC_SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then a fallback URL.
+  - Stores shared site name/title/description/keywords and default OG image config.
+- **Reusable metadata helper** (`src/shared/lib/seo.ts`)
+  - Builds page metadata (title, description, canonical URL, Open Graph, Twitter card).
+  - Supports `absoluteTitle` and `index: false` for non-indexable pages.
+- **Global metadata** (`app/layout.tsx`)
+  - Sets `metadataBase`, title template, default description/keywords, robots defaults, and site-wide OG/Twitter metadata.
+- **Page-level metadata**
+  - Public pages use `createPageMetadata(...)`.
+  - Product pages (`app/catalog/[id]/page.tsx`) generate metadata dynamically from jewelry data.
+  - Admin/auth pages (`/admin/*`, `/login`, `/register`) are marked `noindex, follow`.
+- **Structured data (JSON-LD)**
+  - Home page: `WebSite` + `Organization` (+ `SearchAction`).
+  - Product page: `Product` with offer/price/availability.
+- **Sitemap** (`app/sitemap.ts`)
+  - Includes static public routes and jewelry product URLs from the database.
+  - Revalidates hourly (`revalidate = 3600`).
+- **Robots** (`app/robots.ts`)
+  - Allows public pages.
+  - Disallows `/admin/`, `/api/`, and `/cart`.
+  - Publishes sitemap URL and host.
+- **Social preview images**
+  - Static OG images: `public/og-image.jpg` (home) and `public/og-catalog.jpg` (catalog).
+  - Product pages generate a padded 1200x630 Cloudinary social image URL when possible.
+
+### SEO configuration notes
+
+- Set `NEXT_PUBLIC_SITE_URL` to the real public domain in production so canonicals, sitemap, robots, and social URLs are correct.
+- If the public domain differs from the Vercel project domain, do not rely on the fallback.
+- `robots.ts` and `sitemap.ts` depend on the resolved site URL.
 
 ## Tests
 
-Unit tests are fast and do not touch the database:
+Unit tests (fast, no DB):
 
 ```bash
 npm test
 ```
 
-Integration tests use a real PostgreSQL database. The runner creates `<database>_test` from `DATABASE_URL` automatically (or uses `TEST_DATABASE_URL`), applies migrations, and runs the tests sequentially:
+Watch mode:
+
+```bash
+npm run test:watch
+```
+
+Integration tests (real PostgreSQL):
 
 ```bash
 npm run test:integration
 ```
 
-The integration suite covers cart operations, derived totals, jewelry server actions, and authorization. Unit tests cover the admin access decision, the proxy, validation, cart total calculation, Cloudinary signing and Admin API checks, the image URL loader, and the upload signature action.
+The integration runner creates/uses a test database (from `TEST_DATABASE_URL` or `<database>_test` derived from `DATABASE_URL`), applies migrations, and runs tests sequentially.
+
+Coverage focus (examples):
+- admin access/proxy behavior
+- auth/validation helpers
+- cart totals/queries
+- jewelry server actions and upload signature flow
+- Cloudinary URL/signing/verification helpers
 
 ## Deployment
 
-The reference deployment is Vercel Hobby with a Neon Free PostgreSQL database and a
-Cloudinary Free account. No persistent filesystem is required.
+Reference setup: Vercel (Hobby) + Neon PostgreSQL + Cloudinary.
 
-1. Create a Neon project and copy both connection strings: the pooled one for the app
-   and the direct one for migrations. This project targets Neon in AWS Europe Central 1
-   (Frankfurt); set the Vercel Function region to Frankfurt (`fra1`) in the project
-   settings, because Hobby allows a single region. Both strings need SSL
-   (`sslmode=require`, or `sslmode=verify-full` to pin strict verification); the app
-   uses the node-postgres/pooled string.
-2. Apply migrations with `DATABASE_URL` set to the direct (non-pooled) URL, then set it
-   back to the pooled URL for the app:
+1. Create a Neon project and copy both connection strings:
+   - pooled connection string for the app (`DATABASE_URL`)
+   - direct connection string for migrations
+2. Apply migrations against the **direct** DB URL:
 
    ```bash
    npx prisma migrate deploy
    ```
 
-   Vercel builds do not run migrations. Repeat this step whenever a migration is added.
-
-3. Import the repository into Vercel and set these environment variables for
-   Production and Preview:
-   - `DATABASE_URL`: Neon pooled connection string
-   - `NEXTAUTH_SECRET`: a generated secret
-   - `NEXT_PUBLIC_SITE_URL`: the public production origin, for example
-     `https://lune-jewelry-bice.vercel.app`. Set it for Production only; preview
-     deployments fall back to `VERCEL_PROJECT_PRODUCTION_URL`.
+   Then use the pooled URL for the app runtime.
+3. Configure environment variables in Vercel (Production/Preview as appropriate):
+   - `DATABASE_URL` (pooled)
+   - `NEXTAUTH_SECRET`
+   - `NEXT_PUBLIC_SITE_URL` (Production only, recommended)
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
-   - `CLOUDINARY_FOLDER`: `lune/jewelry` for Production, `lune/dev` for Preview.
-     Always set it explicitly; the `lune/dev` default is for local development.
-   - `DATABASE_POOL_MAX`: optional, defaults to `5`
+   - `CLOUDINARY_FOLDER` (`lune/jewelry` for Production, `lune/dev` for Preview)
+   - `DATABASE_POOL_MAX` (optional)
+4. Deploy. Vercel runs install/build; Prisma client is generated via `postinstall`.
+5. Promote the first admin user in SQL and re-login.
 
-   Do not set `NEXTAUTH_URL` for Preview deployments. Auth.js derives the host from the
-   request on Vercel, and a fixed URL would send preview traffic to the wrong host.
-   Set it for Production only if you use a custom domain that is not the request host.
+Deployment notes:
+- Do not set `NEXTAUTH_URL` for Preview deployments (Auth.js can infer host on Vercel). Set it only when needed for a fixed production domain.
+- Use a separate Neon branch/database for Preview, or disable Preview deployments, to avoid modifying production data.
+- Vercel builds do not run migrations automatically.
 
-   Use a separate Neon branch or database for Preview deployments, or disable them,
-   so preview builds cannot modify production data.
-4. Deploy. Vercel runs `npm install` (including `prisma generate`) and `next build`.
-5. Promote the first user to admin directly in the database, then sign out and back in:
+## Demo notes / limitations
 
-   ```sql
-   UPDATE "User" SET "role" = 'ADMIN' WHERE "email" = 'you@example.com';
-   ```
-
-The custom image loader sends `f_auto,q_auto,w_<width>,c_limit` to Cloudinary, so the
-Vercel image optimization API is not used for jewelry photos.
+- Cart is demo-only (no checkout, payments, shipping, or order persistence beyond cart items).
+- Newsletter subscription form is UI-only (no backend submission/storage).
+- Contacts/social links are demo placeholders and should be replaced with real brand links before a real launch.
+- Jewelry catalog content/images are seeded/demo content for portfolio purposes.
 
 ## Troubleshooting
 
-- **Port 5432 is already in use** — stop the conflicting PostgreSQL instance or change the port in `docker-compose.yml` and `DATABASE_URL`.
-- **Prisma client is missing or stale** — run `npm run db:generate` and restart `npm run dev`. A running dev server can keep the previous generated client in memory after a schema change.
+- **Port 5432 is already in use** — stop the conflicting PostgreSQL instance or change the port mapping in `docker-compose.yml` and update `DATABASE_URL`.
+- **Prisma client is missing or stale** — run `npm run db:generate` and restart `npm run dev`.
 - **Database schema is out of date** — run `npm run db:migrate`.
-- **Login fails after changing the secret** — existing JWTs become invalid, so sign in again.
-- **Integration tests cannot connect** — make sure the PostgreSQL container is running before `npm run test:integration`.
+- **Login fails after changing the secret** — existing JWT sessions become invalid; sign in again.
+- **Integration tests cannot connect** — make sure PostgreSQL is running before `npm run test:integration`.
+- **Image uploads fail** — verify all `CLOUDINARY_*` env vars are set and `CLOUDINARY_FOLDER` is valid.

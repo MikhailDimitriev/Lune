@@ -26,11 +26,6 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./src/shared/lib/cloudinaryLoader.ts",
   },
-  experimental: {
-    agentFeedback: true,
-    agentUpgrade: "security",
-  },
-
   turbopack: {
     rules: {
       "*.css": {

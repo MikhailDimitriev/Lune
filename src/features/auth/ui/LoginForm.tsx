@@ -14,13 +14,13 @@ export function LoginForm() {
   );
 
   return (
-    <form action={formAction} className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-6">
-      <div className="text-center">
-        <h1 className="font-display text-5xl! font-semibold text-gray-900 tracking-wide">
+    <form action={formAction} className="space-y-6">
+      <div className="pb-2 text-center">
+        <h1 className="font-display text-5xl! font-medium text-dark tracking-wide lg:text-6xl!">
           Sign in
         </h1>
 
-        <p className="mt-2 text-sm font-sans text-gray-600">
+        <p className="mt-3 font-sans text-dark/70">
           Welcome back. Sign in to your Lune account.
         </p>
       </div>
@@ -38,6 +38,7 @@ export function LoginForm() {
         placeholder="email@example.com"
         required
         disabled={isPending}
+        className="rounded-full border-dark/15 bg-white/70 px-5 focus:border-gold focus:ring-gold/30"
       />
       <Input
         label="Password"
@@ -49,22 +50,23 @@ export function LoginForm() {
         enablePasswordToggle
         required
         disabled={isPending}
+        className="rounded-full border-dark/15 bg-white/70 px-5 focus:border-gold focus:ring-gold/30"
       />
 
       <Button
         type="submit"
         variant="primary"
         disabled={isPending}
-        className="py-3 w-full"
+        className="w-full cursor-pointer rounded-full! py-4 text-[13px] uppercase tracking-[0.2em]"
       >
         {isPending ? "Signing in..." : "Sign in"}
       </Button>
 
-      <p className="mt-4 text-sm font-sans text-gray-600 text-center">
+      <p className="mt-4 text-sm font-sans text-dark/70 text-center">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
-          className="text-gold hover:text-gold-light font-semibold transition-colors"
+          className="font-semibold text-dark underline underline-offset-4 transition-colors hover:text-gold"
         >
           Register
         </Link>

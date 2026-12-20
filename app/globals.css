@@ -9,9 +9,9 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-display: var(--font-playfair-display), ui-serif, Georgia, serif;
-  --color-gold: #c6a15b;
-  --color-gold-light: #eadcc0;
-  --color-dark: #1d1916;
+  --color-gold: #cbb68e;
+  --color-gold-light: #efe6d4;
+  --color-dark: #2f241c;
 }
 
 html,
@@ -55,3 +55,76 @@ h2 {
     margin-left: 12px;
   }
 }
+
+/* ---------- Design polish ---------- */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Buttons used across the site */
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-3 rounded-full border border-gold bg-gold/10 px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-gold-light backdrop-blur-sm transition-all duration-300;
+}
+.btn-gold:hover {
+  @apply bg-gold text-dark shadow-[0_0_30px_rgba(203,182,142,0.35)];
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-3 px-2 py-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors duration-300;
+}
+.btn-ghost:hover {
+  @apply text-gold;
+}
+
+.btn-dark {
+  @apply inline-flex items-center justify-center gap-3 rounded-full border border-dark px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-dark transition-all duration-300;
+}
+.btn-dark:hover {
+  @apply bg-dark text-gold-light;
+}
+
+/* Section label with thin gold lines on both sides */
+.eyebrow {
+  @apply flex items-center justify-center gap-4 text-[13px] uppercase tracking-[0.3em];
+  &::before,
+  &::after {
+    content: "";
+    @apply h-px w-10 bg-current opacity-40;
+  }
+}
+
+/* Soft entrance animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .scroll-cue {
+    animation: none;
+  }
+}
+
