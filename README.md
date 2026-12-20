@@ -1,4 +1,4 @@
-# Lune ? Fine Jewelry
+# Lune — Fine Jewelry
 
 Lune is a jewelry storefront demo built with Next.js. It includes a public catalog, product pages, authentication, a demo cart, and an admin area for managing jewelry items and images.
 
@@ -48,8 +48,8 @@ public/              Static assets (including OG images)
 
 Path aliases:
 
-- `~/*` ? `src/*`
-- `@/*` ? project root
+- `~/*` → `src/*`
+- `@/*` → project root
 
 ## Requirements
 
@@ -298,9 +298,9 @@ Deployment notes:
 
 ## Troubleshooting
 
-- **Port 5432 is already in use** ? stop the conflicting PostgreSQL instance or change the port mapping in `docker-compose.yml` and update `DATABASE_URL`.
-- **Prisma client is missing or stale** ? run `npm run db:generate` and restart `npm run dev`.
-- **Database schema is out of date** ? run `npm run db:migrate`.
-- **Login fails after changing the secret** ? existing JWT sessions become invalid; sign in again.
-- **Integration tests cannot connect** ? make sure PostgreSQL is running before `npm run test:integration`.
-- **Image uploads fail** ? verify all `CLOUDINARY_*` env vars are set and `CLOUDINARY_FOLDER` is valid.
+- **Port 5432 is already in use** — stop the conflicting PostgreSQL instance or change the port mapping in `docker-compose.yml` and update `DATABASE_URL`.
+- **Prisma client is missing or stale** — run `npm run db:generate` and restart `npm run dev`.
+- **Database schema is out of date** — run `npm run db:migrate`.
+- **Login fails after changing the secret** — existing JWT sessions become invalid; sign in again.
+- **Integration tests cannot connect** — make sure PostgreSQL is running before `npm run test:integration`.
+- **Image uploads fail** — verify all `CLOUDINARY_*` env vars are set and `CLOUDINARY_FOLDER` is valid.
