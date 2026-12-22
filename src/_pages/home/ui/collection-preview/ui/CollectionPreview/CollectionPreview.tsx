@@ -4,7 +4,7 @@ import Link from "next/link";
 import { showcaseImages } from "~/shared/config/showcase";
 
 const sideImageClass =
-  "absolute top-0 hidden h-full md:block md:w-[40%] lg:w-[36%]";
+  "absolute top-0 hidden h-full md:block md:w-[20%] lg:w-[36%]";
 
 /** Photo stays solid on the outer side and fades softly towards the text. */
 const fadeTo = (direction: "right" | "left") => {
@@ -14,12 +14,13 @@ const fadeTo = (direction: "right" | "left") => {
 
 export const CollectionPreview = () => {
   return (
-    <section className="inline-padding relative overflow-hidden bg-[radial-gradient(ellipse_at_center,#e2d8cf_0%,#d7cbc1_50%,#c9baad_100%)] py-20 lg:py-24">
+    <section className="inline-padding relative overflow-hidden bg-[radial-gradient(ellipse_at_center,#e2d8cf_0%,#d7cbc1_50%,#c9baad_100%)] py-20 lg:py-24 w-full">
       <div className={`${sideImageClass} left-0`} style={fadeTo("right")}>
         <Image
           src={showcaseImages.starlightCascade}
           alt=""
           fill
+          unoptimized
           sizes="(min-width: 768px) 34vw, 0px"
           className="object-cover object-center"
         />
@@ -29,6 +30,7 @@ export const CollectionPreview = () => {
           src={showcaseImages.moonlightDuet}
           alt=""
           fill
+          unoptimized
           sizes="(min-width: 768px) 34vw, 0px"
           className="object-cover object-center"
         />

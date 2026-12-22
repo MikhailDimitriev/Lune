@@ -40,6 +40,7 @@ export default function AboutPage() {
                   src={aboutPhoto}
                   alt="Model wearing Lune earrings"
                   fill
+                  unoptimized
                   sizes="(min-width: 1024px) 28rem, 90vw"
                   className="object-cover"
                 />

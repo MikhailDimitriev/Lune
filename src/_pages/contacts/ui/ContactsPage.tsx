@@ -78,6 +78,7 @@ export default function ContactsPage() {
                 src={contactPhoto}
                 alt="Model wearing a Lune ring"
                 fill
+                unoptimized
                 sizes="(min-width: 1280px) 80rem, 100vw"
                 className="object-cover object-[center_50%]"
               />

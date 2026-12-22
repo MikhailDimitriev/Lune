@@ -38,6 +38,7 @@ export const AboutSection = () => {
               src={showcaseImages.starfall}
               alt="Starfall necklace by Lune"
               fill
+              unoptimized
               sizes="(min-width: 768px) 28rem, 100vw"
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
