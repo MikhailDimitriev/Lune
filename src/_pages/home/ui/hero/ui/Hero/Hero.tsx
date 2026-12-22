@@ -15,36 +15,31 @@ const USE_MODEL_PHOTO = true;
 /** Very soft left-to-right fade of the photo into the dark background. */
 const fadeGradient =
   "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.04) 8%, rgba(0,0,0,0.12) 16%, rgba(0,0,0,0.25) 24%, rgba(0,0,0,0.42) 32%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.78) 48%, rgba(0,0,0,0.9) 56%, #000 66%)";
-/** On phones the photo sits below the text and fades in from the top. */
-const mobileFadeGradient =
-  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 18%, rgba(0,0,0,0.8) 34%, #000 48%)";
 
 export const Hero = () => {
   return (
-    <section className="inline-padding relative -mt-16 flex min-h-[92vh] items-center overflow-hidden bg-dark pt-24 pb-[76vw] md:pt-16 md:pb-0 lg:-mt-20 lg:pt-20">
+    <section className="inline-padding relative -mt-16 flex min-h-[92vh] items-center overflow-hidden bg-dark pt-24 md:pt-16 lg:-mt-20 lg:pt-20">
       {USE_MODEL_PHOTO ? (
-        <div
-          className="absolute inset-x-0 bottom-0 h-[82vw] [mask-image:var(--hero-mask-mobile)] [-webkit-mask-image:var(--hero-mask-mobile)] md:[mask-image:var(--hero-mask-desktop)] md:[-webkit-mask-image:var(--hero-mask-desktop)] md:inset-x-auto md:inset-y-0 md:right-0 md:h-auto md:w-[80%] lg:w-[75%]"
-          style={
-            {
-              "--hero-mask-mobile": mobileFadeGradient,
-              "--hero-mask-desktop": fadeGradient,
-            } as React.CSSProperties
-          }
-        >
-          <Image
-            src={heroModel}
-            alt="Model wearing the Lune Night Sky necklace"
-            fill
-            priority
-            unoptimized
-            sizes="(min-width: 768px) 80vw, 100vw"
-            className="object-cover object-[60%_center]"
-          />
-          {/* long soft fade so there is no visible seam with the dark background */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-dark/40 to-transparent" />
-          <div className="absolute inset-0 bg-dark/15 md:hidden" />
-        </div>
+        <>
+          <div
+            className="absolute inset-0 [mask-image:var(--hero-mask)] [-webkit-mask-image:var(--hero-mask)] md:inset-x-auto md:right-0 md:w-[80%] lg:w-[75%]"
+            style={{ "--hero-mask": fadeGradient } as React.CSSProperties}
+          >
+            <Image
+              src={heroModel}
+              alt="Model wearing the Lune Night Sky necklace"
+              fill
+              priority
+              unoptimized
+              sizes="(min-width: 1024px) 75vw, (min-width: 768px) 80vw, 100vw"
+              className="object-cover object-[50%_center] md:object-[60%_center]"
+            />
+            {/* long soft fade so there is no visible seam with the dark background */}
+            <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-dark/40 to-transparent" />
+          </div>
+          {/* mobile-only shade over the photo so the full-width text stays readable */}
+          <div className="absolute inset-0 bg-linear-to-r from-dark/70 via-dark/45 to-dark/30 md:hidden" />
+        </>
       ) : (
         <>
           <Image
